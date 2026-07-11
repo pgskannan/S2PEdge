@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../ProcuraAI"
+		},
+		{
+			"path": "../ContractRiskEdge"
+		}
+	],
+	"settings": {}
+}

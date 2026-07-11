@@ -1,0 +1,6 @@
+{
+  "name": "@s2p-edge/audit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-cutting audit-log models (placeholder)"
+}

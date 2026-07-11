@@ -1,0 +1,11 @@
+{
+  "name": "s2p-edge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "S2PEdge monorepo — ProcuraAI procurement + ContractRiskEdge contract lifecycle",
+  "workspaces": [
+    "apps/procura-ai/frontend",
+    "apps/contract-risk-edge",
+    "packages/*"
+  ]
+}
