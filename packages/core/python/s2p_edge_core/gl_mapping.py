@@ -36,7 +36,7 @@ class GLMapping(Base):
     )
     company_code_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("company_codes.id", ondelete="CASCADE"),
+        ForeignKey("core.company_codes.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

@@ -27,7 +27,7 @@ class GLAccount(Base):
     name = Column(String(150), nullable=False)
     type = Column(String(20), nullable=False)
 
-    company_code_id = Column(UUID(as_uuid=True), ForeignKey("company_codes.id"), nullable=False)
+    company_code_id = Column(UUID(as_uuid=True), ForeignKey("core.company_codes.id"), nullable=False)
 
     active = Column(Boolean, nullable=False, default=True)
 

@@ -43,7 +43,7 @@ class ShipToLocation(Base):
 
     company_code_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("company_codes.id"),
+        ForeignKey("core.company_codes.id"),
         nullable=False,
     )
     address_id = Column(

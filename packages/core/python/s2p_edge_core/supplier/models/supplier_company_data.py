@@ -26,7 +26,7 @@ class SupplierCompanyData(Base):
 
     company_code_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("company_codes.id", ondelete="CASCADE"),
+        ForeignKey("core.company_codes.id", ondelete="CASCADE"),
         nullable=False,
     )
 
@@ -44,7 +44,7 @@ class SupplierCompanyData(Base):
 
     default_cost_center_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("cost_centers.id"),
+        ForeignKey("core.cost_centers.id"),
         nullable=True,
     )
 
