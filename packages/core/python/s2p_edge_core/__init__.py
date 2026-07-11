@@ -16,6 +16,16 @@ from s2p_edge_core.supplier.models import (
     SupplierTaxInformation,
     SupplierCategory,
 )
+from s2p_edge_core.org import (
+    CompanyCode,
+    CostCenter,
+    ProfitCenter,
+    InternalOrder,
+    WBSElement,
+    Fund,
+    BusinessUnit,
+    Geography,
+)
 
 __all__ = [
     "Currency",
@@ -38,4 +48,12 @@ __all__ = [
     "SupplierBankAccount",
     "SupplierTaxInformation",
     "SupplierCategory",
+    "CompanyCode",
+    "CostCenter",
+    "ProfitCenter",
+    "InternalOrder",
+    "WBSElement",
+    "Fund",
+    "BusinessUnit",
+    "Geography",
 ]
