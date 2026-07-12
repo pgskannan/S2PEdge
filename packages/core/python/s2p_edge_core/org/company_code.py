@@ -1,4 +1,5 @@
 from uuid import uuid4
+import sqlalchemy as sa
 from sqlalchemy import Column, String, Boolean, DateTime, ForeignKey, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.sql import func
@@ -19,7 +20,7 @@ class CompanyCode(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -28,6 +29,22 @@ class CompanyCode(Base):
     base_currency = Column(String(10), nullable=False)
 
     active = Column(Boolean, nullable=False, default=True)
+
+    # SCD2 / audit columns
+    effective_from = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+    effective_to = Column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    is_current = Column(
+        Boolean,
+        nullable=False,
+        server_default=sa.text("true"),
+    )
 
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 

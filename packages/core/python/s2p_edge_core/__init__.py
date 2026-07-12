@@ -3,6 +3,13 @@ from s2p_edge_core.unit_of_measure import UnitOfMeasure
 from s2p_edge_core.gl_account import GLAccount
 from s2p_edge_core.gl_mapping import GLMapping, GLMappingVersion, GLMappingAuditLog
 from s2p_edge_core.commodity_gl_mapping import CommodityGLMapping, CommodityGLMappingVersion, CommodityGLAuditLog
+from s2p_edge_core.commodity_code import CommodityCode
+from s2p_edge_core.tenant import Tenant
+from s2p_edge_core.role import Role
+from s2p_edge_core.user import User
+from s2p_edge_core.item import Item, Category
+from s2p_edge_core.payment_terms import PaymentTerms
+from s2p_edge_core.address import Address
 from s2p_edge_core.supplier.models import (
     Supplier,
     SupplierCompanyData,
@@ -37,6 +44,14 @@ __all__ = [
     "CommodityGLMapping",
     "CommodityGLMappingVersion",
     "CommodityGLAuditLog",
+    "CommodityCode",
+    "Tenant",
+    "Role",
+    "User",
+    "Item",
+    "Category",
+    "PaymentTerms",
+    "Address",
     "Supplier",
     "SupplierCompanyData",
     "SupplierPerformanceScore",

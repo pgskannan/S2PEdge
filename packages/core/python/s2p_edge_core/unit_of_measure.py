@@ -32,7 +32,7 @@ class UnitOfMeasure(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

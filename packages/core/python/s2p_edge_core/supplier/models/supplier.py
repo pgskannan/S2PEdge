@@ -1,3 +1,4 @@
+import sqlalchemy as sa
 from sqlalchemy import Column, String, ForeignKey, UniqueConstraint, Boolean, Integer, event
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -16,7 +17,7 @@ class Supplier(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -47,6 +48,22 @@ class Supplier(Base):
     merge_source = Column(String(50), nullable=True)
     merged_at = Column(DateTime(timezone=True), nullable=True)
     version = Column(Integer, nullable=False, default=1)
+
+    # SCD2 / audit columns
+    effective_from = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+    effective_to = Column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    is_current = Column(
+        Boolean,
+        nullable=False,
+        server_default=sa.text("true"),
+    )
 
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())

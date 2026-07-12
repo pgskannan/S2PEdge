@@ -24,13 +24,13 @@ class GLMapping(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
     commodity_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("commodity_codes.id", ondelete="CASCADE"),
+        ForeignKey("core.commodity_codes.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -52,8 +52,8 @@ class GLMapping(Base):
     is_active = Column(Integer, default=1, nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
-    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
-    updated_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
+    updated_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
 
     tenant = relationship("Tenant")
     commodity = relationship("CommodityCode")
@@ -75,7 +75,7 @@ class GLMappingVersion(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -91,7 +91,7 @@ class GLMappingVersion(Base):
     priority = Column(Integer, nullable=False)
     is_active = Column(Integer, nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
-    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
     change_reason = Column(String(255), nullable=True)
 
     tenant = relationship("Tenant")
@@ -110,7 +110,7 @@ class GLMappingAuditLog(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -124,7 +124,7 @@ class GLMappingAuditLog(Base):
     old_values = Column(Text, nullable=True)
     new_values = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
-    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
 
     tenant = relationship("Tenant")
     mapping = relationship("GLMapping", back_populates="audit_logs")

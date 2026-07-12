@@ -8,12 +8,13 @@ from uuid import UUID
 from datetime import datetime
 from typing import Optional
 
+import sqlalchemy as sa
 from sqlalchemy import (
-    Column,
-    String,
-    DateTime,
     Boolean,
+    Column,
+    DateTime,
     Index,
+    String,
     func,
     text,
 )
@@ -46,6 +47,23 @@ class ProfitCenter(Base):
     profit_center_name = Column(String(100), nullable=False)
     description = Column(String(500), nullable=True)
     is_active = Column(Boolean, nullable=False, server_default="true")
+
+    # SCD2 / audit columns
+    effective_from = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+    effective_to = Column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    is_current = Column(
+        Boolean,
+        nullable=False,
+        server_default=sa.text("true"),
+    )
+
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), nullable=True)
 

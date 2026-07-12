@@ -31,7 +31,7 @@ class ShipToLocation(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -48,7 +48,7 @@ class ShipToLocation(Base):
     )
     address_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("addresses.id"),
+        ForeignKey("core.addresses.id"),
         nullable=True,
     )
 
@@ -84,7 +84,7 @@ class SupplierLocation(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -101,7 +101,7 @@ class SupplierLocation(Base):
 
     address_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("addresses.id"),
+        ForeignKey("core.addresses.id"),
         nullable=True,
     )
 
@@ -139,7 +139,7 @@ class SupplierOrderingMethod(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -193,7 +193,7 @@ class SupplierContact(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -234,7 +234,7 @@ class SupplierBankAccount(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -282,7 +282,7 @@ class SupplierTaxInformation(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -328,7 +328,7 @@ class SupplierCategory(Base):
 
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("tenants.id", ondelete="CASCADE"),
+        ForeignKey("core.tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -342,7 +342,7 @@ class SupplierCategory(Base):
 
     commodity_code_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("commodity_codes.id", ondelete="CASCADE"),
+        ForeignKey("core.commodity_codes.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
