@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, ForeignKey, UniqueConstraint, Boolean, Integer
+from sqlalchemy import Column, String, ForeignKey, UniqueConstraint, Boolean, Integer, event
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
@@ -35,7 +35,7 @@ class Supplier(Base):
     lifecycle_status = Column(String(50), nullable=False, default="ACTIVE")
     is_deleted = Column(Boolean, nullable=False, default=False)
     # New schema: unified status, soft-delete, merge tracking
-    supplier_status = Column(String(50), nullable=False, server_default="Active")
+    supplier_status = Column(String(50), nullable=False, server_default="Active", default="Active")
     deleted_at = Column(DateTime(timezone=True), nullable=True)
     deleted_by = Column(String(255), nullable=True)
     merged_into_supplier_id = Column(
@@ -61,3 +61,16 @@ class Supplier(Base):
         "PurchaseRequest",
         back_populates="supplier",
     )
+
+
+@event.listens_for(Supplier, "before_insert", propagate=True)
+def _set_supplier_defaults(_mapper, _connection, target: Supplier) -> None:
+    """Ensure required lifecycle columns are populated for ORM inserts."""
+    if not target.supplier_status:
+        target.supplier_status = "Active"
+    if not target.lifecycle_status:
+        target.lifecycle_status = "ACTIVE"
+    if not target.status:
+        target.status = "ACTIVE"
+    if target.version is None:
+        target.version = 1
