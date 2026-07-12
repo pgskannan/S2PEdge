@@ -1,5 +1,11 @@
 """
 Payment Terms model — supplier payment term configuration.
+
+NOTE: This is an intentional, disclosed extraction from
+ProcuraAI/backend/app/db/models/payment_terms.py (public.payment_terms), not a
+discovered duplicate. The ProcuraAI original remains the source of truth for
+live data until the physical public.* -> core.* migration is completed and
+ProcuraAI repoints to import from s2p_edge_core.
 """
 
 from uuid import uuid4

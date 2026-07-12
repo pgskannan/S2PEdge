@@ -1,5 +1,13 @@
 """
 Address model — polymorphic address for Suppliers, Users, and Tenants.
+
+NOTE: This is an intentional, disclosed extraction from
+ProcuraAI/backend/app/db/models/address.py (public.addresses), not a discovered
+duplicate. The ProcuraAI original remains the source of truth for live data
+until the physical public.* -> core.* migration is completed and ProcuraAI
+repoints to import from s2p_edge_core. That migration must also rename the
+live table's valid_from/valid_to columns to effective_from/effective_to (see
+Data Mapping tab, row 15) — the ORM rename here does not touch the live schema.
 """
 
 from uuid import uuid4
