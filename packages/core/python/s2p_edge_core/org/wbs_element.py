@@ -44,7 +44,12 @@ class WBSElement(Base):
         server_default=text("gen_random_uuid()"),
         nullable=False,
     )
-    tenant_id = Column(PG_UUID(as_uuid=True), nullable=False, index=True)
+    tenant_id = Column(
+        PG_UUID(as_uuid=True),
+        sa.ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
     wbs_element_code = Column(String(24), nullable=False)
     wbs_element_name = Column(String(100), nullable=False)
     description = Column(String(500), nullable=True)

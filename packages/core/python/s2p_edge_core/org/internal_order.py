@@ -42,7 +42,12 @@ class InternalOrder(Base):
         server_default=text("gen_random_uuid()"),
         nullable=False,
     )
-    tenant_id = Column(PG_UUID(as_uuid=True), nullable=False, index=True)
+    tenant_id = Column(
+        PG_UUID(as_uuid=True),
+        sa.ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
     internal_order_code = Column(String(20), nullable=False)
     internal_order_name = Column(String(100), nullable=False)
     description = Column(String(500), nullable=True)
