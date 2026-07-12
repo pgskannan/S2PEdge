@@ -8,6 +8,7 @@ from s2p_edge_core.tenant import Tenant
 from s2p_edge_core.role import Role
 from s2p_edge_core.user import User
 from s2p_edge_core.item import Item, Category
+from s2p_edge_core.tax_code import TaxCode
 from s2p_edge_core.payment_terms import PaymentTerms
 from s2p_edge_core.address import Address
 from s2p_edge_core.supplier.models import (
@@ -50,6 +51,7 @@ __all__ = [
     "User",
     "Item",
     "Category",
+    "TaxCode",
     "PaymentTerms",
     "Address",
     "Supplier",
