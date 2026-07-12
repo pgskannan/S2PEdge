@@ -1,5 +1,12 @@
 """
 Role model for tenant-scoped RBAC.
+
+!!! WARNING — DUPLICATES ProcuraAI/backend/app/db/models/role.py (public.roles) !!!
+This model is a load-bearing FK target for core.users (via role_id) and cannot be
+removed until the physical migration of public.* data into core.* is completed and
+ProcuraAI repoints to import from s2p_edge_core. Until then, the public.roles table
+in ProcuraAI is the source of truth; this copy exists solely as an FK anchor for the
+core schema.
 """
 
 from uuid import uuid4

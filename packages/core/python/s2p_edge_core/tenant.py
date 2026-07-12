@@ -1,6 +1,14 @@
 """
 Tenant model for multi-tenant isolation.
 Each tenant represents an organization using the platform.
+
+!!! WARNING — DUPLICATES ProcuraAI/backend/app/db/models/tenant.py (public.tenants) !!!
+This model is a load-bearing FK target for 23+ other core models (every org table,
+Supplier, GLAccount, Currency, PaymentTerms, Address, Item, Category, CommodityCode,
+Role, User) and cannot be removed until the physical migration of public.* data into
+core.* is completed and ProcuraAI repoints to import from s2p_edge_core. Until then,
+the public.tenants table in ProcuraAI is the source of truth; this copy exists solely
+as an FK anchor for the core schema.
 """
 
 from uuid import uuid4

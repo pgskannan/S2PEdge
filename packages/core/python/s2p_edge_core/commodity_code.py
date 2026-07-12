@@ -2,6 +2,14 @@
 Commodity Code model — hierarchical procurement classification.
 Mirrors the existing commodity_codes table for FK compatibility with
 GL mappings and supplier master data.
+
+!!! WARNING — DUPLICATES ProcuraAI/backend/app/db/models/commodity_code.py !!!
+The ProcuraAI original also has CommodityCodeVersion and CommodityAuditLog
+companion tables (for change tracking) which this copy lacks. This model is a
+load-bearing FK target for commodity_gl_mapping.py, gl_mapping.py, item.py, and
+supplier_master_data.py and cannot be removed until ProcuraAI repoints to import
+from s2p_edge_core. Until then, the public.commodity_codes table in ProcuraAI is
+the source of truth.
 """
 
 from uuid import uuid4

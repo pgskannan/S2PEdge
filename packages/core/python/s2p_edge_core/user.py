@@ -1,5 +1,16 @@
 """
 User model for tenant-scoped user accounts.
+
+!!! WARNING — DUPLICATES ProcuraAI/backend/app/db/models/user.py (public.users) !!!
+This model is a load-bearing FK target for audit.py, commodity_code.py,
+commodity_gl_mapping.py, and gl_mapping.py (via created_by/updated_by). It cannot
+be removed until the physical migration of public.* data into core.* is completed
+and ProcuraAI repoints to import from s2p_edge_core. Until then, the public.users
+table in ProcuraAI is the source of truth (and is RLS-protected); this copy exists
+solely as an FK anchor for the core schema.
+
+Note: core.users omits user_code, token_version, pr_defaults_json, and
+last_notification_digest_at which the live public.users table has.
 """
 
 from uuid import uuid4
