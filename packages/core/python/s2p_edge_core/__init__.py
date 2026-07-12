@@ -3,6 +3,7 @@ from s2p_edge_core.unit_of_measure import UnitOfMeasure
 from s2p_edge_core.gl_account import GLAccount
 from s2p_edge_core.gl_mapping import GLMapping, GLMappingVersion, GLMappingAuditLog
 from s2p_edge_core.commodity_gl_mapping import CommodityGLMapping, CommodityGLMappingVersion, CommodityGLAuditLog
+from s2p_edge_core.audit import AuditLog
 from s2p_edge_core.commodity_code import CommodityCode
 from s2p_edge_core.tenant import Tenant
 from s2p_edge_core.role import Role
@@ -44,6 +45,7 @@ __all__ = [
     "CommodityGLMapping",
     "CommodityGLMappingVersion",
     "CommodityGLAuditLog",
+    "AuditLog",
     "CommodityCode",
     "Tenant",
     "Role",
