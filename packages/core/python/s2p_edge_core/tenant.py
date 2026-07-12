@@ -65,22 +65,6 @@ class Tenant(Base):
         server_default=sa.text("'{}'::jsonb"),
     )
 
-    # SCD2 / audit columns
-    effective_from = Column(
-        DateTime(timezone=True),
-        nullable=False,
-        server_default=func.now(),
-    )
-    effective_to = Column(
-        DateTime(timezone=True),
-        nullable=True,
-    )
-    is_current = Column(
-        Boolean,
-        nullable=False,
-        server_default="true",
-    )
-
     created_at = Column(
         DateTime(timezone=True),
         server_default=func.now(),

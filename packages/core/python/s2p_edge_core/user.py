@@ -58,22 +58,6 @@ class User(Base):
     )
     is_active = Column(Boolean, nullable=False, default=True)
 
-    # SCD2 / audit columns
-    effective_from = Column(
-        DateTime(timezone=True),
-        nullable=False,
-        server_default=func.now(),
-    )
-    effective_to = Column(
-        DateTime(timezone=True),
-        nullable=True,
-    )
-    is_current = Column(
-        Boolean,
-        nullable=False,
-        server_default="true",
-    )
-
     version = Column(Integer, nullable=False, default=1)
     created_at = Column(
         DateTime(timezone=True),
