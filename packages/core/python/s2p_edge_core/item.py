@@ -44,7 +44,7 @@ class Category(Base):
     )
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -117,7 +117,7 @@ class Item(Base):
     )
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -132,7 +132,7 @@ class Item(Base):
     )
     commodity_code_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.commodity_codes.id", ondelete="SET NULL"),
+        ForeignKey("commodity_codes.id", ondelete="SET NULL"),
         nullable=True,
     )
     unit_of_measure_id = Column(

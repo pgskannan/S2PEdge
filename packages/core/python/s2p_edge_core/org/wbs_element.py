@@ -46,7 +46,7 @@ class WBSElement(Base):
     )
     tenant_id = Column(
         PG_UUID(as_uuid=True),
-        sa.ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        sa.ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

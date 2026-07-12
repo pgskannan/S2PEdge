@@ -25,13 +25,13 @@ class CommodityGLMapping(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
     commodity_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.commodity_codes.id", ondelete="CASCADE"),
+        ForeignKey("commodity_codes.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -47,8 +47,8 @@ class CommodityGLMapping(Base):
     is_active = Column(Integer, default=1, nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
-    created_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
-    updated_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    updated_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
 
     tenant = relationship("Tenant")
     commodity = relationship("CommodityCode")
@@ -70,7 +70,7 @@ class CommodityGLMappingVersion(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -89,7 +89,7 @@ class CommodityGLMappingVersion(Base):
     description = Column(String(500), nullable=True)
     is_active = Column(Integer, nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
-    created_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
     change_reason = Column(String(255), nullable=True)
 
     tenant = relationship("Tenant")
@@ -108,7 +108,7 @@ class CommodityGLAuditLog(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4, nullable=False)
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -124,7 +124,7 @@ class CommodityGLAuditLog(Base):
     conflict_detected = Column(Integer, default=0, nullable=False)
     conflict_message = Column(String(500), nullable=True)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
-    created_by = Column(UUID(as_uuid=True), ForeignKey("core.users.id"), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
     ip_address = Column(String(45), nullable=True)
 
     tenant = relationship("Tenant")

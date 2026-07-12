@@ -36,7 +36,7 @@ class TaxCode(Base):
     )
     tenant_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("core.tenants.id", ondelete="CASCADE"),
+        ForeignKey("tenants.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
