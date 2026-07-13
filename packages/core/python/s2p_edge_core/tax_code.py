@@ -73,6 +73,7 @@ class TaxCode(Base):
         DateTime(timezone=True),
         default=datetime.utcnow,
         onupdate=datetime.utcnow,
+        server_default=func.now(),
         nullable=False,
     )
 

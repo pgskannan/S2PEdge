@@ -1,6 +1,7 @@
 from s2p_edge_core.currency import Currency
 from s2p_edge_core.unit_of_measure import UnitOfMeasure
 from s2p_edge_core.gl_account import GLAccount
+from s2p_edge_core.address import Address
 from s2p_edge_core.gl_mapping import GLMapping, GLMappingVersion, GLMappingAuditLog
 from s2p_edge_core.commodity_gl_mapping import CommodityGLMapping, CommodityGLMappingVersion, CommodityGLAuditLog
 from s2p_edge_core.item import Item, Category
@@ -33,6 +34,7 @@ __all__ = [
     "Currency",
     "UnitOfMeasure",
     "GLAccount",
+    "Address",
     "GLMapping",
     "GLMappingVersion",
     "GLMappingAuditLog",

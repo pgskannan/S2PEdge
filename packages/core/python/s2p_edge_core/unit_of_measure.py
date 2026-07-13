@@ -2,7 +2,7 @@ from uuid import uuid4
 
 from datetime import datetime
 
-from sqlalchemy import Column, String, DateTime, ForeignKey, UniqueConstraint, Index, func, text
+from sqlalchemy import Column, String, DateTime, ForeignKey, UniqueConstraint, Index, Boolean, func, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship, validates
 
@@ -39,9 +39,29 @@ class UnitOfMeasure(Base):
     code = Column(String(5), nullable=False, index=True)
     description = Column(String(100), nullable=True)
 
+    # SCD2 / audit columns — added to the ORM this session, matching what
+    # 20260713_harden_currencies_uom added physically (that migration's
+    # docstring is corrected: these were never declared here before, not a
+    # case of the ORM already having them and the physical table lagging).
+    effective_from = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+    effective_to = Column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    is_current = Column(
+        Boolean,
+        nullable=False,
+        server_default=text("true"),
+    )
+
     created_at = Column(
         DateTime(timezone=True),
         default=datetime.utcnow,
+        server_default=func.now(),
         nullable=False,
     )
 

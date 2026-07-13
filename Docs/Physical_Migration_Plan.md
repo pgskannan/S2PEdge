@@ -4,6 +4,68 @@
 **Status:** Planning only — no migrations in this plan have been written or run.
 **Prepared:** 2026-07-12, based on direct inspection of both repos (not assumed from prior summaries).
 
+> **2026-07-13 update — §1 and §2/Category B are now stale.** Three migrations landed in
+> `ProcuraAI/backend/alembic/versions/` after this plan was written, chaining directly off
+> the head this plan names below: `20260712_move_ref_tables` (moves `gl_accounts`,
+> `currencies`, `unit_of_measure`, `payment_terms` from `public` to `core`),
+> `20260712_add_currency_gl_scd2_columns` (adds the SCD2 columns to `core.currencies` and
+> `core.gl_accounts`), and `20260712_pt_back_to_public` (moves `payment_terms` back to
+> `public` — `core.PaymentTerms` was retired as a class, per commit `7f89517`, resolving
+> the Category D-style question this plan left open for it). The true Alembic head is now
+> `20260712_pt_back_to_public`, not `20260712_add_suppliers_rls` — confirmed via `alembic
+> heads` in this session, not assumed. §1's live-database check and §6 open question 2 (as
+> it relates to `payment_terms` specifically) are resolved. `commodity_codes`/`tenants`/
+> `roles`/`users` (the rest of Category D) — see the correction below, this line was wrong.
+>
+> Separately, a new gap was found and fixed this session: `core.suppliers` and the 8
+> `core` org tables (`company_codes`, `cost_centers`, `profit_centers`, `internal_orders`,
+> `wbs_elements`, `funds`, `business_units`, `geographies`) were missing the same 3 SCD2
+> columns — their ORM models already declared `effective_from`/`effective_to`/
+> `is_current`, but the schema-move migrations never added them physically. Migration
+> `20260713_add_org_supplier_scd2` adds them, backfilling `effective_from = created_at`
+> for existing rows rather than stamping them with the migration run time. A second,
+> corrective migration, `20260713_backfill_cur_gl`, backfills `effective_from = created_at`
+> on `core.currencies`/`core.gl_accounts` too, since `20260712_add_currency_gl_scd2_columns`
+> hadn't done that backfill (harmless in practice — both tables were empty).
+>
+> **2026-07-13, later same day — both migrations applied.** `alembic upgrade head` was run
+> against `procuraai_test`; confirmed via `SELECT version_num FROM public.alembic_version`
+> that it now reads `20260713_backfill_cur_gl`. All 11 tables (`suppliers` + 8 org tables +
+> `currencies` + `gl_accounts`) physically have the 3 SCD2 columns, matching their ORM
+> models. Alembic head is clean and single (`20260713_backfill_cur_gl`) — a duplicate-revision
+> file left over from an in-place edit was found and removed. Deliberately still open, by
+> decision: no partial unique index on `is_current` yet (tracked only as an in-code
+> `TODO(scd2-versioning)` comment in `20260713_add_org_supplier_scd2_columns.py`, not a
+> ticket) — add one before any code path writes a second row per business key.
+>
+> **2026-07-13, correcting this document's own Category D section (§2/§3/§5 step 2) —
+> it was wrong from the moment this file was created.** Checked git log directly rather
+> than trusting the prose: commit `7f89517` ("fix(core): retire duplicate
+> Tenant/Role/User/CommodityCode — resolves shared registry collision breaking full app
+> mapper configuration", 2026-07-12 11:43:24) is the *same commit that created this file*.
+> That commit already deleted `s2p_edge_core.Tenant`, `.Role`, `.User`, and
+> `.CommodityCode` outright, and rewrote every dependent FK in `s2p_edge_core` from
+> `ForeignKey("core.tenants.id")` / `"core.users.id"` / `"core.commodity_codes.id"` to
+> unqualified `ForeignKey("tenants.id")` / `"users.id"` / `"commodity_codes.id")` —
+> resolving via Postgres `search_path` to ProcuraAI's existing `public.tenants` /
+> `public.users` / `public.roles` / `public.commodity_codes`. No migration anywhere has
+> ever created `core.tenants`/`core.roles`/`core.users`/`core.commodity_codes` physically
+> (confirmed: zero matches across every file in `ProcuraAI/backend/alembic/versions/`), so
+> there's nothing to clean up — this was never materialized, only ever an ORM-model
+> duplicate, and it's gone.
+>
+> **So Category D is resolved, and has been since before this plan existed: `public` is
+> the permanent owner of `tenants`, `roles`, `users`, and `commodity_codes`. `core` owns
+> shared procurement/master-data entities.** This document's §2 Category D framing ("core.*
+> is a temporary FK-anchor... needs an explicit decision"), §3's "Undecided" rows for these
+> four entities, and §5 step 2 ("stop-and-ask") are all stale — the decision was already
+> made and executed in code, just never reflected back into this doc's own prose.
+>
+> Practical consequence: `Item.commodity_code_id`'s unqualified `ForeignKey("commodity_codes.id")`
+> (flagged earlier this session as a reason to hold off building `core.items`) is not
+> ambiguous or blocked — it's correctly written, already consistent with this now-confirmed
+> convention. `items` is unblocked.
+
 ---
 
 ## 0. Environment context

@@ -77,6 +77,7 @@ class Category(Base):
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
         nullable=False,
     )
 
@@ -106,6 +107,7 @@ class Item(Base):
         UniqueConstraint("tenant_id", "sku", name="ux_item_sku_per_tenant"),
         Index("ix_item_category", "category_id"),
         Index("ix_item_commodity_code", "commodity_code_id"),
+        Index("ix_item_unit_of_measure", "unit_of_measure_id"),
         {"schema": "core"},
     )
 
@@ -161,12 +163,14 @@ class Item(Base):
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
         nullable=False,
     )
     updated_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
         nullable=False,
     )
 
