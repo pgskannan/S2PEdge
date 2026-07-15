@@ -48,7 +48,7 @@ class ShipToLocation(Base):
     )
     address_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("addresses.id"),
+        ForeignKey("core.addresses.id"),
         nullable=True,
     )
 
@@ -101,7 +101,7 @@ class SupplierLocation(Base):
 
     address_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("addresses.id"),
+        ForeignKey("core.addresses.id"),
         nullable=True,
     )
 
