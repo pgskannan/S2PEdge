@@ -134,7 +134,7 @@ class Item(Base):
     )
     commodity_code_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("commodity_codes.id", ondelete="SET NULL"),
+        ForeignKey("core.commodity_codes.id", ondelete="SET NULL"),
         nullable=True,
     )
     unit_of_measure_id = Column(
