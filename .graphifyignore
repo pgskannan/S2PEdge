@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+.next/
+backups/
+uploads/
+output/
+logs/
+*.db
+*.sql
+*.pdf
+*.docx
+*.xlsx
+package-lock.json

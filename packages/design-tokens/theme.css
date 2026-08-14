@@ -1,0 +1,98 @@
+/**
+ * S2PEdge unified theme tokens
+ * Source of truth for ProcuraAI + Contract Risk Edge.
+ *
+ * Apply via <html data-theme="light|day|dark">.
+ * Also keep .dark class when theme=dark for Tailwind dark: utilities.
+ *
+ * TECH DEBT: duplicated into each app's frontend for Docker build contexts.
+ * Prefer importing from this package once monorepo frontend builds share packages.
+ */
+
+:root,
+:root[data-theme="light"] {
+  --app-bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --sidebar-bg: #16283c;
+  --sidebar-text: #aebccd;
+  --sidebar-active-bg: rgba(20, 184, 166, 0.16);
+  --sidebar-active-text: #ffffff;
+  --sidebar-border: #16283c;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-text: #ffffff;
+  --badge-bg: #ccfbf1;
+  --badge-text: #0f766e;
+
+  /* Back-compat aliases used by existing ProcuraAI DS utilities */
+  --color-bg: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-primary: var(--accent);
+  --color-primary-light: var(--accent-hover);
+  --background: var(--app-bg);
+  --foreground: var(--text-primary);
+}
+
+:root[data-theme="day"] {
+  --app-bg: #fdfcf9;
+  --surface: #ffffff;
+  --border: #ece7dd;
+  --text-primary: #1c1917;
+  --text-secondary: #78716c;
+  /* Must stay distinct from --surface (#ffffff) — do not set to white */
+  --sidebar-bg: #eef1ef;
+  --sidebar-text: #57635d;
+  --sidebar-active-bg: #ccfbf1;
+  --sidebar-active-text: #0f766e;
+  --sidebar-border: #dfe4e1;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-text: #ffffff;
+  --badge-bg: #ccfbf1;
+  --badge-text: #0f766e;
+
+  --color-bg: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-primary: var(--accent);
+  --color-primary-light: var(--accent-hover);
+  --background: var(--app-bg);
+  --foreground: var(--text-primary);
+}
+
+:root[data-theme="dark"] {
+  /* Two distinguishable dark shades + visible seam — do not collapse to pure black */
+  --app-bg: #141d33;
+  --surface: #1c2843;
+  --border: #2f3e5c;
+  --text-primary: #e7edf5;
+  --text-secondary: #95a4bd;
+  --sidebar-bg: #0a1120;
+  --sidebar-text: #8b9bb0;
+  --sidebar-active-bg: rgba(45, 212, 191, 0.18);
+  --sidebar-active-text: #ffffff;
+  --sidebar-border: #2f3e5c;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-text: #052e2b;
+  --badge-bg: rgba(45, 212, 191, 0.18);
+  --badge-text: #5eead4;
+
+  --color-bg: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-primary: var(--accent);
+  --color-primary-light: var(--accent-hover);
+  --background: var(--app-bg);
+  --foreground: var(--text-primary);
+}

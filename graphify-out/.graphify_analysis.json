@@ -1,0 +1,478 @@
+{
+  "communities": {
+    "0": [
+      "packages_core_python_s2p_edge_core_address",
+      "packages_core_python_s2p_edge_core_address_address",
+      "packages_core_python_s2p_edge_core_address_py_base",
+      "packages_core_python_s2p_edge_core_address_rationale_1",
+      "packages_core_python_s2p_edge_core_base",
+      "packages_core_python_s2p_edge_core_currency",
+      "packages_core_python_s2p_edge_core_currency_currency",
+      "packages_core_python_s2p_edge_core_currency_py_base",
+      "packages_core_python_s2p_edge_core_gl_account",
+      "packages_core_python_s2p_edge_core_gl_account_glaccount",
+      "packages_core_python_s2p_edge_core_gl_account_py_base",
+      "packages_core_python_s2p_edge_core_init",
+      "packages_core_python_s2p_edge_core_org_business_unit",
+      "packages_core_python_s2p_edge_core_org_business_unit_businessunit",
+      "packages_core_python_s2p_edge_core_org_business_unit_businessunit_repr",
+      "packages_core_python_s2p_edge_core_org_business_unit_py_base",
+      "packages_core_python_s2p_edge_core_org_business_unit_rationale_1",
+      "packages_core_python_s2p_edge_core_org_business_unit_rationale_27",
+      "packages_core_python_s2p_edge_core_org_company_code",
+      "packages_core_python_s2p_edge_core_org_company_code_companycode",
+      "packages_core_python_s2p_edge_core_org_company_code_py_base",
+      "packages_core_python_s2p_edge_core_org_cost_center",
+      "packages_core_python_s2p_edge_core_org_cost_center_costcenter",
+      "packages_core_python_s2p_edge_core_org_cost_center_py_base",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_company_data",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_company_data_py_base",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_company_data_suppliercompanydata",
+      "packages_core_python_s2p_edge_core_tax_code",
+      "packages_core_python_s2p_edge_core_tax_code_py_base",
+      "packages_core_python_s2p_edge_core_tax_code_taxcode",
+      "packages_core_python_s2p_edge_core_unit_of_measure",
+      "packages_core_python_s2p_edge_core_unit_of_measure_py_base",
+      "packages_core_python_s2p_edge_core_unit_of_measure_unitofmeasure",
+      "packages_core_python_s2p_edge_core_unit_of_measure_unitofmeasure_normalize_code"
+    ],
+    "1": [
+      "packages_core_python_s2p_edge_core_supplier_aggregate",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_183",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_block",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplieractivated",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplierblocked",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplierdeactivated",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplierdeleted",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_suppliermerged",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplierrestored",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplierunblocked",
+      "packages_core_python_s2p_edge_core_supplier_blocks",
+      "packages_core_python_s2p_edge_core_supplier_blocks_rationale_20",
+      "packages_core_python_s2p_edge_core_supplier_blocks_supplierblock",
+      "packages_core_python_s2p_edge_core_supplier_blocks_supplierblock_deactivate",
+      "packages_core_python_s2p_edge_core_supplier_enums",
+      "packages_core_python_s2p_edge_core_supplier_enums_blockscope",
+      "packages_core_python_s2p_edge_core_supplier_enums_blocktype",
+      "packages_core_python_s2p_edge_core_supplier_enums_mergesource",
+      "packages_core_python_s2p_edge_core_supplier_enums_py_enum",
+      "packages_core_python_s2p_edge_core_supplier_enums_py_str",
+      "packages_core_python_s2p_edge_core_supplier_enums_supplierstatus",
+      "packages_core_python_s2p_edge_core_supplier_value_objects",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivestatetype",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate_blocks_payment",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate_blocks_procurement",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate_is_blocked",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate_is_deleted_state",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate_is_inactive",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_py_enum",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_py_str"
+    ],
+    "2": [
+      "packages_core_python_s2p_edge_core_supplier_aggregate_py_uuid",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_151",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_238",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_259",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_278",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_292",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_335",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_rationale_98",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_activate",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_active_blocks",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_all_blocks",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_deactivate",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_effective_status",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_get_effective_state",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_get_effective_state_type",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_guard_while_blocked",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_is_active_for_entity",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_legal_entities",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_merge_into",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_post_init",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_restore",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_set_legal_entity_status",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_soft_delete",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_unblock",
+      "packages_core_python_s2p_edge_core_supplier_aggregate_supplier_version",
+      "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate_is_active"
+    ],
+    "3": [
+      "packages_core_python_s2p_edge_core_supplier_enums_supplieraction",
+      "packages_core_python_s2p_edge_core_supplier_errors",
+      "packages_core_python_s2p_edge_core_supplier_errors_suppliererrorcodes",
+      "packages_core_python_s2p_edge_core_supplier_policy",
+      "packages_core_python_s2p_edge_core_supplier_policy_defaultsuppliervalidationpolicy",
+      "packages_core_python_s2p_edge_core_supplier_policy_defaultsuppliervalidationpolicy_validate",
+      "packages_core_python_s2p_edge_core_supplier_policy_is_supplier_eligible_for_procurement",
+      "packages_core_python_s2p_edge_core_supplier_policy_py_protocol",
+      "packages_core_python_s2p_edge_core_supplier_policy_py_supplier",
+      "packages_core_python_s2p_edge_core_supplier_policy_py_uuid",
+      "packages_core_python_s2p_edge_core_supplier_policy_rationale_18",
+      "packages_core_python_s2p_edge_core_supplier_policy_rationale_39",
+      "packages_core_python_s2p_edge_core_supplier_policy_suppliervalidationpolicy",
+      "packages_core_python_s2p_edge_core_supplier_policy_suppliervalidationpolicy_validate",
+      "packages_core_python_s2p_edge_core_supplier_validation",
+      "packages_core_python_s2p_edge_core_supplier_validation_validationerror",
+      "packages_core_python_s2p_edge_core_supplier_validation_validationresult",
+      "packages_core_python_s2p_edge_core_supplier_validation_validationresult_failure",
+      "packages_core_python_s2p_edge_core_supplier_validation_validationresult_success"
+    ],
+    "4": [
+      "docs_physical_migration_plan",
+      "docs_physical_migration_plan_0_environment_context",
+      "docs_physical_migration_plan_1_critical_finding_resolve_this_before_anything_else_in_this_plan",
+      "docs_physical_migration_plan_2_full_inventory",
+      "docs_physical_migration_plan_3_ownership_decisions_needed",
+      "docs_physical_migration_plan_4_dependency_graph",
+      "docs_physical_migration_plan_5_proposed_migration_sequence",
+      "docs_physical_migration_plan_6_open_questions_need_answers_before_execution_starts",
+      "docs_physical_migration_plan_category_a_already_physically_in_core_verified_via_real_applied_looking_migrations",
+      "docs_physical_migration_plan_category_b_orm_says_core_physical_table_still_in_public_the_mismatch_highest_priority",
+      "docs_physical_migration_plan_category_c_genuinely_new_to_core_nothing_to_physically_move",
+      "docs_physical_migration_plan_category_d_confirmed_duplicates_core_is_a_temporary_fk_anchor_only_public_remains_the_real_source_of_truth",
+      "docs_physical_migration_plan_category_e_retired_no_action_needed",
+      "docs_physical_migration_plan_physical_migration_plan_public_core"
+    ],
+    "5": [
+      "package",
+      "package_description",
+      "package_name",
+      "package_private",
+      "package_version",
+      "package_workspaces",
+      "ref_apps_contract_risk_edge",
+      "ref_apps_procura_ai_frontend",
+      "ref_packages"
+    ],
+    "6": [
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_commodityglauditlog",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_commodityglmapping",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_commodityglmappingversion",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_py_base",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_rationale_1",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_rationale_100",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_rationale_14",
+      "packages_core_python_s2p_edge_core_commodity_gl_mapping_rationale_61"
+    ],
+    "7": [
+      "packages_core_python_s2p_edge_core_gl_mapping",
+      "packages_core_python_s2p_edge_core_gl_mapping_glmapping",
+      "packages_core_python_s2p_edge_core_gl_mapping_glmappingauditlog",
+      "packages_core_python_s2p_edge_core_gl_mapping_glmappingversion",
+      "packages_core_python_s2p_edge_core_gl_mapping_py_base",
+      "packages_core_python_s2p_edge_core_gl_mapping_rationale_1",
+      "packages_core_python_s2p_edge_core_gl_mapping_rationale_102",
+      "packages_core_python_s2p_edge_core_gl_mapping_rationale_14",
+      "packages_core_python_s2p_edge_core_gl_mapping_rationale_67"
+    ],
+    "8": [
+      "packages_core_python_s2p_edge_core_item",
+      "packages_core_python_s2p_edge_core_item_category",
+      "packages_core_python_s2p_edge_core_item_category_repr",
+      "packages_core_python_s2p_edge_core_item_item",
+      "packages_core_python_s2p_edge_core_item_item_repr",
+      "packages_core_python_s2p_edge_core_item_py_base",
+      "packages_core_python_s2p_edge_core_item_rationale_1",
+      "packages_core_python_s2p_edge_core_item_rationale_100",
+      "packages_core_python_s2p_edge_core_item_rationale_27"
+    ],
+    "9": [
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_py_base",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_shiptolocation",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_supplierbankaccount",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_suppliercategory",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_suppliercontact",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_supplierlocation",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_supplierorderingmethod",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_master_data_suppliertaxinformation"
+    ],
+    "10": [
+      "packages_core_python_s2p_edge_core_supplier_repository",
+      "packages_core_python_s2p_edge_core_supplier_repository_py_protocol",
+      "packages_core_python_s2p_edge_core_supplier_repository_py_supplier",
+      "packages_core_python_s2p_edge_core_supplier_repository_rationale_13",
+      "packages_core_python_s2p_edge_core_supplier_repository_rationale_27",
+      "packages_core_python_s2p_edge_core_supplier_repository_rationale_7",
+      "packages_core_python_s2p_edge_core_supplier_repository_supplierrepository",
+      "packages_core_python_s2p_edge_core_supplier_repository_supplierrepository_get_by_id",
+      "packages_core_python_s2p_edge_core_supplier_repository_supplierrepository_save"
+    ],
+    "11": [
+      "docs_deployment_readiness_checklist",
+      "docs_deployment_readiness_checklist_category_b_gl_accounts_currencies_unit_of_measure_complete",
+      "docs_deployment_readiness_checklist_deployment_readiness_checklist",
+      "docs_deployment_readiness_checklist_environment_inventory",
+      "docs_deployment_readiness_checklist_how_to_fill_in_the_unknowns",
+      "docs_deployment_readiness_checklist_non_request_path_tenant_context_audit_resolved_2026_07_13",
+      "docs_deployment_readiness_checklist_procuraai_findings_2026_07_13",
+      "docs_deployment_readiness_checklist_questions_this_checklist_should_answer_before_any_real_deployment"
+    ],
+    "12": [
+      "packages_design_tokens_package",
+      "packages_design_tokens_package_description",
+      "packages_design_tokens_package_files",
+      "packages_design_tokens_package_name",
+      "packages_design_tokens_package_private",
+      "packages_design_tokens_package_version",
+      "ref_readme_md",
+      "ref_theme_css"
+    ],
+    "13": [
+      "docs_adr_core_vs_public_schema_ownership",
+      "docs_adr_core_vs_public_schema_ownership_adr_core_vs_public_schema_ownership",
+      "docs_adr_core_vs_public_schema_ownership_alternatives_considered",
+      "docs_adr_core_vs_public_schema_ownership_decision",
+      "docs_adr_core_vs_public_schema_ownership_history",
+      "docs_adr_core_vs_public_schema_ownership_rule_for_new_entities",
+      "docs_adr_core_vs_public_schema_ownership_why"
+    ],
+    "14": [
+      "packages_core_python_s2p_edge_core_org_fund",
+      "packages_core_python_s2p_edge_core_org_fund_fund",
+      "packages_core_python_s2p_edge_core_org_fund_fund_repr",
+      "packages_core_python_s2p_edge_core_org_fund_py_base",
+      "packages_core_python_s2p_edge_core_org_fund_rationale_1",
+      "packages_core_python_s2p_edge_core_org_fund_rationale_27"
+    ],
+    "15": [
+      "packages_core_python_s2p_edge_core_org_geography",
+      "packages_core_python_s2p_edge_core_org_geography_geography",
+      "packages_core_python_s2p_edge_core_org_geography_geography_repr",
+      "packages_core_python_s2p_edge_core_org_geography_py_base",
+      "packages_core_python_s2p_edge_core_org_geography_rationale_1",
+      "packages_core_python_s2p_edge_core_org_geography_rationale_27"
+    ],
+    "16": [
+      "packages_core_python_s2p_edge_core_org_internal_order",
+      "packages_core_python_s2p_edge_core_org_internal_order_internalorder",
+      "packages_core_python_s2p_edge_core_org_internal_order_internalorder_repr",
+      "packages_core_python_s2p_edge_core_org_internal_order_py_base",
+      "packages_core_python_s2p_edge_core_org_internal_order_rationale_1",
+      "packages_core_python_s2p_edge_core_org_internal_order_rationale_27"
+    ],
+    "17": [
+      "packages_core_python_s2p_edge_core_org_profit_center",
+      "packages_core_python_s2p_edge_core_org_profit_center_profitcenter",
+      "packages_core_python_s2p_edge_core_org_profit_center_profitcenter_repr",
+      "packages_core_python_s2p_edge_core_org_profit_center_py_base",
+      "packages_core_python_s2p_edge_core_org_profit_center_rationale_1",
+      "packages_core_python_s2p_edge_core_org_profit_center_rationale_27"
+    ],
+    "18": [
+      "packages_core_python_s2p_edge_core_org_wbs_element",
+      "packages_core_python_s2p_edge_core_org_wbs_element_py_base",
+      "packages_core_python_s2p_edge_core_org_wbs_element_rationale_1",
+      "packages_core_python_s2p_edge_core_org_wbs_element_rationale_27",
+      "packages_core_python_s2p_edge_core_org_wbs_element_wbselement",
+      "packages_core_python_s2p_edge_core_org_wbs_element_wbselement_repr"
+    ],
+    "19": [
+      "packages_audit_package",
+      "packages_audit_package_description",
+      "packages_audit_package_name",
+      "packages_audit_package_private",
+      "packages_audit_package_version"
+    ],
+    "20": [
+      "packages_core_package",
+      "packages_core_package_description",
+      "packages_core_package_name",
+      "packages_core_package_private",
+      "packages_core_package_version"
+    ],
+    "21": [
+      "packages_core_python_s2p_edge_core_supplier_models_supplier",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_py_base",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_rationale_85",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_set_supplier_defaults",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_supplier"
+    ],
+    "22": [
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_performance_score",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_performance_score_py_base",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_performance_score_rationale_1",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_performance_score_supplierperformancescore",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_performance_score_supplierperformancescore_repr"
+    ],
+    "23": [
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_price_history",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_price_history_py_base",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_price_history_rationale_1",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_price_history_supplierpricehistory",
+      "packages_core_python_s2p_edge_core_supplier_models_supplier_price_history_supplierpricehistory_repr"
+    ],
+    "24": [
+      "packages_identity_package",
+      "packages_identity_package_description",
+      "packages_identity_package_name",
+      "packages_identity_package_private",
+      "packages_identity_package_version"
+    ],
+    "25": [
+      "packages_core_python_s2p_edge_core_supplier_init",
+      "packages_core_python_s2p_edge_core_supplier_init_rationale_1"
+    ],
+    "26": [
+      "packages_design_tokens_readme",
+      "packages_design_tokens_readme_s2p_edge_design_tokens"
+    ],
+    "27": [
+      "packages_core_python_s2p_edge_core_org_init"
+    ],
+    "28": [
+      "packages_core_python_s2p_edge_core_supplier_models_init"
+    ],
+    "29": [
+      "pkg_s2p_edge_core"
+    ]
+  },
+  "cohesion": {
+    "0": 0.0659536541889483,
+    "1": 0.20430107526881722,
+    "2": 0.10541310541310542,
+    "3": 0.19883040935672514,
+    "4": 0.14285714285714285,
+    "5": 0.2222222222222222,
+    "6": 0.2777777777777778,
+    "7": 0.2777777777777778,
+    "8": 0.25,
+    "9": 0.3888888888888889,
+    "10": 0.25,
+    "11": 0.25,
+    "12": 0.25,
+    "13": 0.2857142857142857,
+    "14": 0.3333333333333333,
+    "15": 0.3333333333333333,
+    "16": 0.3333333333333333,
+    "17": 0.3333333333333333,
+    "18": 0.3333333333333333,
+    "19": 0.4,
+    "20": 0.4,
+    "21": 0.5,
+    "22": 0.4,
+    "23": 0.4,
+    "24": 0.4,
+    "25": 1.0,
+    "26": 1.0,
+    "27": 1.0,
+    "28": 1.0,
+    "29": 1.0
+  },
+  "gods": [
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_aggregate_supplier",
+      "label": "Supplier",
+      "degree": 29
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_value_objects_effectivesupplierstate",
+      "label": "EffectiveSupplierState",
+      "degree": 20
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_enums_supplierstatus",
+      "label": "SupplierStatus",
+      "degree": 17
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_value_objects_effectivestatetype",
+      "label": "EffectiveStateType",
+      "degree": 17
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_enums_blocktype",
+      "label": "BlockType",
+      "degree": 16
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_enums_blockscope",
+      "label": "BlockScope",
+      "degree": 16
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_blocks_supplierblock",
+      "label": "SupplierBlock",
+      "degree": 15
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_enums_mergesource",
+      "label": "MergeSource",
+      "degree": 11
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_policy_suppliervalidationpolicy",
+      "label": "SupplierValidationPolicy",
+      "degree": 10
+    },
+    {
+      "id": "packages_core_python_s2p_edge_core_supplier_policy_defaultsuppliervalidationpolicy",
+      "label": "DefaultSupplierValidationPolicy",
+      "degree": 10
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Supplier",
+      "target": "SupplierBlock",
+      "source_files": [
+        "packages/core/python/s2p_edge_core/supplier/aggregate.py",
+        "packages/core/python/s2p_edge_core/supplier/blocks.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "Supplier",
+      "target": "BlockScope",
+      "source_files": [
+        "packages/core/python/s2p_edge_core/supplier/aggregate.py",
+        "packages/core/python/s2p_edge_core/supplier/enums.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "Supplier",
+      "target": "BlockType",
+      "source_files": [
+        "packages/core/python/s2p_edge_core/supplier/aggregate.py",
+        "packages/core/python/s2p_edge_core/supplier/enums.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "Supplier",
+      "target": "MergeSource",
+      "source_files": [
+        "packages/core/python/s2p_edge_core/supplier/aggregate.py",
+        "packages/core/python/s2p_edge_core/supplier/enums.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "Supplier",
+      "target": "SupplierStatus",
+      "source_files": [
+        "packages/core/python/s2p_edge_core/supplier/aggregate.py",
+        "packages/core/python/s2p_edge_core/supplier/enums.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

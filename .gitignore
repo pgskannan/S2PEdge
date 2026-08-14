@@ -35,3 +35,4 @@ Thumbs.db
 
 # Project-specific
 packages/core/python/s2p_edge_core/__pycache__/
+_to_delete/

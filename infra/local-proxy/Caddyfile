@@ -1,0 +1,24 @@
+# Local dev reverse proxy — puts ProcuraAI and Contract Risk Edge under one
+# proxy on one port, split by hostname. Neither app's code needs to know
+# about the other; each keeps running on its normal port.
+#
+# Usage:
+#   caddy run --config Caddyfile
+#
+# Then visit:
+#   http://procura-ai.localhost:4000
+#   http://contract-risk.localhost:4000
+#
+# *.localhost resolves to 127.0.0.1 automatically on macOS/most browsers —
+# no /etc/hosts edit needed. If it doesn't resolve for you, add these two
+# lines to /etc/hosts:
+#   127.0.0.1 procura-ai.localhost
+#   127.0.0.1 contract-risk.localhost
+
+procura-ai.localhost:4000 {
+	reverse_proxy localhost:3002
+}
+
+contract-risk.localhost:4000 {
+	reverse_proxy localhost:3000
+}

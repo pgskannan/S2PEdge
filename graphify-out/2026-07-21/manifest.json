@@ -1,0 +1,227 @@
+{
+  "package.json": {
+    "mtime": 1783778986.0,
+    "ast_hash": "26cfe84415ea5cd4ff8f17f8160cb5d6",
+    "semantic_hash": ""
+  },
+  "packages/audit/package.json": {
+    "mtime": 1783778605.0,
+    "ast_hash": "4edc174834ae27198d306eb7fbc13259",
+    "semantic_hash": ""
+  },
+  "packages/core/package.json": {
+    "mtime": 1783778605.0,
+    "ast_hash": "14c30b1ef6e8222b9328e80649da9ef2",
+    "semantic_hash": ""
+  },
+  "packages/core/python/pyproject.toml": {
+    "mtime": 1783780217.0,
+    "ast_hash": "df42f44c56f7df238ce186752ce70302",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/__init__.py": {
+    "mtime": 1783902871.0,
+    "ast_hash": "c6ba55ba20e0fe3b3da4594da0305419",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/address.py": {
+    "mtime": 1783902687.0,
+    "ast_hash": "8e305f4e48dfa31db4fbd44d2a5dbd22",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/base.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "f9ce77713f2a3c4312568d2f1de24402",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/commodity_gl_mapping.py": {
+    "mtime": 1784231438.0,
+    "ast_hash": "a0d8a7832ae547245351eb22b977bfbf",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/currency.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "9352e28f1a8b18527b22986aadfd2bb9",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/gl_account.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "ce5d30c8ec8606e34413eb63f431f387",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/gl_mapping.py": {
+    "mtime": 1784231438.0,
+    "ast_hash": "fcf74306946d6564ecb7af0f17f74c87",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/item.py": {
+    "mtime": 1784231438.0,
+    "ast_hash": "94803ef7f8a844e8b72762564c832443",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/__init__.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "d3626fab28389237ebf3138d9ca2943b",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/business_unit.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "e96e390de5415bae152a76123f4981eb",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/company_code.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "aa1ea8234b77aa6be41a5340e5232f74",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/cost_center.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "9be13ef92fbcc55887330ab1d7f669f1",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/fund.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "f48b281e2074567cc33d634f3b6f3870",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/geography.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "c541ec15452e7872e332b7066a337a89",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/internal_order.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "0c712e908bad9726626fcc0ed8e40b44",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/profit_center.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "6e50060190aac73094626010c5d0afde",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/org/wbs_element.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "076330ff74ee4c5caec7a48a044a1885",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/__init__.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "1acbe492a95cf4fa4fd6d88884548b6a",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/aggregate.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "ce406b8b13b12d7a7a38b31e12097642",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/blocks.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "8b731019a058e7df0571bb069805102e",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/enums.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "24461434841a4f0fbfeb459b83699e81",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/errors.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "0e83d52032c8d3ad6d5800d875851820",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/models/__init__.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "7a4dac29685d589d303036af05838332",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/models/supplier.py": {
+    "mtime": 1784118381.0,
+    "ast_hash": "4907c81249d9b23846f50ca304d5fed2",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/models/supplier_company_data.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "e435672323bd2e095da5695c43a332a0",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/models/supplier_master_data.py": {
+    "mtime": 1784149818.0,
+    "ast_hash": "26e6223f574b1738e560ae04e9213be2",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/models/supplier_performance_score.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "a969f0a792b880079228348fbd2ee299",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/models/supplier_price_history.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "8dfc39ea0805b198681f9dd8d59bdfed",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/policy.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "1028ef5eb5d379b83d7d03e3084dc0f5",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/repository.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "6e875c80519a77b9c2a65c8ae375424e",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/validation.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "f25bc5765d03ecea1555f7a4260ced74",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/supplier/value_objects.py": {
+    "mtime": 1783870801.0,
+    "ast_hash": "d5a3dee04fea8b0afc7f32de2a1cd35b",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/tax_code.py": {
+    "mtime": 1783904059.0,
+    "ast_hash": "d52009885116a2fe0ab42a3c6cc3b135",
+    "semantic_hash": ""
+  },
+  "packages/core/python/s2p_edge_core/unit_of_measure.py": {
+    "mtime": 1783951286.0,
+    "ast_hash": "7a498869aeb870a2e4dab340defd9c74",
+    "semantic_hash": ""
+  },
+  "packages/design-tokens/package.json": {
+    "mtime": 1784579887.0,
+    "ast_hash": "d7cd9aeb5394cce8cc7dbb6e5a6dd17f",
+    "semantic_hash": ""
+  },
+  "packages/identity/package.json": {
+    "mtime": 1783778605.0,
+    "ast_hash": "e2baaff92029dfb0720c36ff595255c9",
+    "semantic_hash": ""
+  },
+  "Docs/ADR_core_vs_public_schema_ownership.md": {
+    "mtime": 1783944863.0,
+    "ast_hash": "990fde9498835b999bb31065d9d5daa1",
+    "semantic_hash": ""
+  },
+  "Docs/Deployment_Readiness_Checklist.md": {
+    "mtime": 1783952138.0,
+    "ast_hash": "366b8ace8d5a28b9fb1c77d432483ab8",
+    "semantic_hash": ""
+  },
+  "Docs/Physical_Migration_Plan.md": {
+    "mtime": 1783944836.0,
+    "ast_hash": "3181dda962cf1bc7bcfb3e5543a27e39",
+    "semantic_hash": ""
+  },
+  "ProcuraAI/deepseek_prompt_module_separation_and_placeholders_summary.txt": {
+    "mtime": 1784576325.0,
+    "ast_hash": "41def113c80ad8bd754ef7c418201401",
+    "semantic_hash": ""
+  },
+  "packages/design-tokens/README.md": {
+    "mtime": 1784579887.0,
+    "ast_hash": "c2efcc0ebb17da2aa869c2da817dc295",
+    "semantic_hash": ""
+  }
+}

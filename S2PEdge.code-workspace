@@ -8,6 +8,9 @@
 		},
 		{
 			"path": "../ContractRiskEdge"
+		},
+		{
+			"path": "../../docker/S2PEdge"
 		}
 	],
 	"settings": {}
