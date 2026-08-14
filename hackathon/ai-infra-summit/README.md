@@ -66,11 +66,18 @@ Grounded, cited answer + risk correlation map
 ## Files in this submission
 
 - `backend/portfolio_intelligence/schemas.py` — request/response models
-- `backend/portfolio_intelligence/service.py` — `PortfolioIntelligenceAgent`, plus the
-  embedding-based similarity upgrade to cross-contract detection
+- `backend/portfolio_intelligence/service.py` — `PortfolioIntelligenceAgent`
+  (grounded Q&A, portfolio summary, TTL-cached), embedding-based similarity helper
+- `backend/portfolio_intelligence/semantic_cross_contract.py` —
+  `SemanticCrossContractIntelligenceService`, subclasses `CrossContractIntelligenceService`
+  to swap in embedding-based similarity
 - `backend/portfolio_intelligence/router.py` — new FastAPI endpoints
-- `INTEGRATION.md` — exact steps to drop this into a running ContractRiskEdge instance
-- `frontend/portfolio-query-panel.tsx` — minimal query UI
+- `frontend/services/hooks/usePortfolioIntelligence.ts` — TanStack Query hooks matching
+  `useSearch.ts`'s conventions
+- `frontend/components/portfolio-intelligence/PortfolioIntelligenceHub.tsx` — demo UI
+- `frontend/app-route/page.tsx` — route wrapper (see INTEGRATION.md for placement)
+- `INTEGRATION.md` — exact steps to drop this into a running ContractRiskEdge instance,
+  plus known gaps/pre-existing bugs found while integrating
 
 ## What's deliberately out of scope
 

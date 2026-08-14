@@ -1,65 +1,36 @@
 /**
- * Portfolio Query Panel — minimal demo UI for the Portfolio Intelligence agent.
+ * PortfolioIntelligenceHub — cross-contract grounded Q&A + risk correlation.
  *
- * Standalone component, written against the stack ContractRiskEdge's README documents
- * (Next.js 14, TypeScript, Tailwind CSS). Not yet wired into an authenticated app route —
- * see INTEGRATION.md step 6. Drop into `app/(authenticated)/portfolio-intelligence/page.tsx`
- * following the same layout pattern as the existing `search` and `clause-intelligence` pages.
+ * New for the AI Infra Summit Hackathon. Named/structured to match the existing
+ * `<Feature>Hub.tsx` convention (see components/dashboard/search/SearchHub.tsx),
+ * uses the shared `api` client + TanStack Query hooks rather than raw fetch().
+ *
+ * Deliberately simpler than SearchHub for now (no framer-motion, no WidgetManager
+ * integration, no left/right panel layout) — see INTEGRATION.md for what's left to
+ * bring this to full design-system parity.
  */
+
 "use client";
 
 import { useState } from "react";
+import { AlertTriangle } from "lucide-react";
+import {
+  usePortfolioSummary,
+  useAskPortfolio,
+  type PortfolioAskResponse,
+} from "@/services/hooks/usePortfolioIntelligence";
 
-type Citation = {
-  chunk_id: string;
-  upload_id: string | null;
-  contract_name: string | null;
-  clause_type: string | null;
-  snippet: string;
-  similarity_score: number;
-};
-
-type RiskCorrelationItem = {
-  kind: string;
-  severity: string;
-  summary: string;
-  contract_a: string | null;
-  contract_b: string | null;
-};
-
-type PortfolioAskResponse = {
-  query: string;
-  answer: string;
-  citations: Citation[];
-  risk_correlation: RiskCorrelationItem[];
-  model: string;
-  correlation_id: string;
-  latency_ms: number;
-};
-
-export default function PortfolioQueryPanel() {
+export function PortfolioIntelligenceHub() {
   const [query, setQuery] = useState("");
-  const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<PortfolioAskResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+
+  const { data: summary, isLoading: summaryLoading } = usePortfolioSummary();
+  const askMutation = useAskPortfolio();
 
   async function handleAsk() {
     if (!query.trim()) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/v1/intelligence/portfolio/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, max_citations: 8, include_risk_correlation: true }),
-      });
-      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-      setResult(await res.json());
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
-    } finally {
-      setLoading(false);
-    }
+    const response = await askMutation.mutateAsync({ query });
+    setResult(response);
   }
 
   return (
@@ -70,6 +41,14 @@ export default function PortfolioQueryPanel() {
           Ask a question across your entire contract portfolio — not just one document.
         </p>
       </div>
+
+      {!summaryLoading && summary && (
+        <div className="grid grid-cols-3 gap-3">
+          <SummaryTile label="Duplicate obligations" value={summary.duplicate_obligations} />
+          <SummaryTile label="Conflicting clauses" value={summary.conflicting_clauses} />
+          <SummaryTile label="Renewal overlaps" value={summary.renewal_overlaps} />
+        </div>
+      )}
 
       <div className="flex gap-2">
         <input
@@ -82,13 +61,18 @@ export default function PortfolioQueryPanel() {
         <button
           className="bg-slate-900 text-white text-sm rounded-md px-4 py-2 disabled:opacity-50"
           onClick={handleAsk}
-          disabled={loading}
+          disabled={askMutation.isPending}
         >
-          {loading ? "Searching…" : "Ask"}
+          {askMutation.isPending ? "Searching…" : "Ask"}
         </button>
       </div>
 
-      {error && <div className="text-sm text-red-600">{error}</div>}
+      {askMutation.isError && (
+        <div className="flex items-center gap-2 text-sm text-red-600">
+          <AlertTriangle className="w-4 h-4" />
+          {askMutation.error instanceof Error ? askMutation.error.message : "Something went wrong"}
+        </div>
+      )}
 
       {result && (
         <div className="space-y-4">
@@ -135,6 +119,15 @@ export default function PortfolioQueryPanel() {
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+function SummaryTile({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="border border-slate-200 rounded-md p-3">
+      <div className="text-2xl font-semibold text-slate-900">{value}</div>
+      <div className="text-xs text-slate-500 mt-1">{label}</div>
     </div>
   );
 }

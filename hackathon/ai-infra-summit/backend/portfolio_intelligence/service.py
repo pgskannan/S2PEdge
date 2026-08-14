@@ -6,21 +6,17 @@ ContractRiskEdge infrastructure that had never been wired together:
   1. VectorSearchService.hybrid_search()   (backend/app/domains/vectors/services/vector_search_service.py)
      — already portfolio-wide by default (tenant-scoped, not single-document).
   2. CrossContractIntelligenceService      (backend/app/domains/intelligence/cross_contract.py)
-     — built, but has no router and is unused anywhere in the codebase today.
+     — built, but has no router and is unused anywhere in the codebase today. Used here
+     via SemanticCrossContractIntelligenceService (semantic_cross_contract.py), which
+     subclasses it to replace naive Jaccard-shingle similarity with real embeddings.
   3. The LLM provider pattern used by ReviewCopilotService (backend/app/domains/ai/copilot.py)
      — reused here for a governed, evidence-grounded answer synthesis call.
 
-Semantic upgrade: CrossContractIntelligenceService._text_similarity() uses naive 5-gram
-Jaccard shingle overlap. embedding_similarity() below replaces that with real cosine
-similarity over EmbeddingService vectors, so duplicate/conflict detection understands
-paraphrase and meaning, not just literal text overlap.
-
-Note on SearchResult: VectorSearchService.SearchResult (chunk_id, upload_id, text,
-similarity_score, page_numbers, clause_type, metadata) does not carry a resolved
-contract display name — same as the raw chunk rows consumed elsewhere in the codebase
-(see SearchService.search() in search/service.py, which does a follow-up join against
-contract_reviews for display purposes). _resolve_contract_names() below does the same
-lightweight lookup here.
+Caching: summary() does pairwise comparisons across the tenant's findings/chunks
+(inherited from CrossContractIntelligenceService), which does not scale to live,
+per-request calls against a real portfolio. A process-local TTL cache is used here as
+an MVP; INTEGRATION.md notes this should move to Redis (already in the stack per
+docker-compose.yml) for multi-instance deployments.
 """
 
 from __future__ import annotations
@@ -40,10 +36,7 @@ from app.domains.vectors.services.vector_search_service import (
     VectorSearchService,
     SearchResult,
 )
-from app.domains.intelligence.cross_contract import (
-    CrossContractIntelligenceService,
-    ConflictSeverity,
-)
+from app.domains.intelligence.cross_contract import ConflictSeverity
 from app.domains.ai.llm import OpenAIProvider, LLMRequest, LLMResponse, llm_registry
 from app.config import settings
 
@@ -72,6 +65,7 @@ explicitly rather than guessing. Prefer identifying patterns ACROSS contracts \
 (concentration risk, inconsistent terms with the same vendor, compounding exposure) \
 over restating a single clause."""
 
+# ── Semantic similarity (used by semantic_cross_contract.py) ───────────────────
 
 def _cosine_similarity(a: list[float], b: list[float]) -> float:
     if not a or not b or len(a) != len(b):
@@ -100,9 +94,29 @@ async def embedding_similarity(
         emb_b = await embedding_service.generate_embedding(text_b)
     except EmptyTextError:
         return 0.0
-    # Cosine similarity is in [-1, 1]; clamp to [0, 1] to match the existing
-    # similarity_score contract used throughout cross_contract.py.
     return max(0.0, _cosine_similarity(emb_a, emb_b))
+
+
+# ── Process-local TTL cache for summary() ───────────────────────────────────
+# MVP cache; replace with Redis for multi-instance deployments (see docstring above).
+
+_SUMMARY_CACHE_TTL_SECONDS = 300
+_summary_cache: dict[str, tuple[float, PortfolioSummaryResponse]] = {}
+
+
+def _cache_get(tenant_id: str) -> Optional[PortfolioSummaryResponse]:
+    entry = _summary_cache.get(tenant_id)
+    if not entry:
+        return None
+    cached_at, value = entry
+    if time.monotonic() - cached_at > _SUMMARY_CACHE_TTL_SECONDS:
+        _summary_cache.pop(tenant_id, None)
+        return None
+    return value
+
+
+def _cache_set(tenant_id: str, value: PortfolioSummaryResponse) -> None:
+    _summary_cache[tenant_id] = (time.monotonic(), value)
 
 
 @dataclass
@@ -115,8 +129,16 @@ class PortfolioIntelligenceAgent:
     def _vector_search(self) -> VectorSearchService:
         return VectorSearchService(self.session, EmbeddingService())
 
-    def _cross_contract(self) -> CrossContractIntelligenceService:
-        return CrossContractIntelligenceService(session=self.session, tenant_id=self.tenant_id)
+    def _cross_contract(self):
+        # Local import avoids a circular import (semantic_cross_contract imports
+        # embedding_similarity from this module).
+        from .semantic_cross_contract import SemanticCrossContractIntelligenceService
+
+        return SemanticCrossContractIntelligenceService(
+            session=self.session,
+            tenant_id=self.tenant_id,
+            embedding_service=EmbeddingService(),
+        )
 
     async def _resolve_contract_names(self, upload_ids: list[uuid.UUID]) -> dict[str, str]:
         """Best-effort upload_id -> display name lookup, same pattern SearchService uses."""
@@ -142,8 +164,13 @@ class PortfolioIntelligenceAgent:
             logger.warning("Contract name resolution failed, falling back to upload_id: %s", exc)
             return {}
 
-    async def summary(self) -> PortfolioSummaryResponse:
-        """Lightweight, no-LLM-call summary of cross-contract risk correlation."""
+    async def summary(self, *, use_cache: bool = True) -> PortfolioSummaryResponse:
+        """Cached summary of cross-contract risk correlation (semantic detection)."""
+        if use_cache:
+            cached = _cache_get(self.tenant_id)
+            if cached is not None:
+                return cached
+
         cc = self._cross_contract()
         duplicates = await cc.find_duplicate_obligations()
         conflicts = await cc.find_conflicting_clauses()
@@ -182,12 +209,14 @@ class PortfolioIntelligenceAgent:
                 )
             )
 
-        return PortfolioSummaryResponse(
+        response = PortfolioSummaryResponse(
             duplicate_obligations=len(duplicates),
             conflicting_clauses=len(conflicts),
             renewal_overlaps=len(overlaps),
             top_findings=findings,
         )
+        _cache_set(self.tenant_id, response)
+        return response
 
     async def ask(self, request: PortfolioAskRequest) -> PortfolioAskResponse:
         """Answer a natural-language question grounded in portfolio-wide hybrid search
@@ -208,7 +237,7 @@ class PortfolioIntelligenceAgent:
         )
         name_by_upload_id = await self._resolve_contract_names([r.upload_id for r in results])
 
-        # ── 2. Cross-contract risk correlation (optional) ──────────────
+        # ── 2. Cross-contract risk correlation (optional, cached) ──────
         risk_items: list[RiskCorrelationItem] = []
         if request.include_risk_correlation:
             portfolio_summary = await self.summary()
