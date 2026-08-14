@@ -5,8 +5,14 @@ is shared production code, so rather than editing it in place, this subclasses i
 overrides the two detection methods that call the naive `_text_similarity()` shingle
 comparison. `_text_similarity()` is synchronous; embedding_similarity() is async (it
 calls out to EmbeddingService), so the override re-implements the method bodies rather
-than trying to patch the sync helper in place — the SQL queries are copied verbatim
-from the parent class, only the scoring call changes.
+than trying to patch the sync helper in place.
+
+`find_duplicate_obligations()`'s SQL is copied verbatim from the parent class — only
+the scoring call changes. `find_conflicting_clauses()`'s SQL is NOT verbatim: the
+parent's query has a real bug (unaliased duplicate column names collapse `text_b` onto
+`text_a` and `contract_b_id` onto `contract_a_id` — see that method's docstring below
+for details), fixed here via explicit column aliases. The fix is scoped to this
+subclass only; the parent's production file is untouched by design.
 
 `get_cross_contract_summary()` and `analyze_renewal_overlap()` are inherited unchanged:
 the parent implementation calls `self.find_duplicate_obligations()` /
@@ -87,17 +93,27 @@ class SemanticCrossContractIntelligenceService(CrossContractIntelligenceService)
     async def find_conflicting_clauses(self) -> list[ConflictingClause]:
         """Same query/logic shape as the parent class, scored via embeddings.
 
-        Note: this preserves a pre-existing bug from the parent implementation where
-        `text_b` is read from the same row as `text_a` (the second SELECT column
-        aliasing collides), so today conflicting-clause detection never actually
-        compares two different chunks' text. Flagged here rather than silently
-        "fixed" underneath the parent class's contract — worth a real fix pass
-        during build week, tracked in INTEGRATION.md.
+        Fixes a real bug present in the parent implementation
+        (`CrossContractIntelligenceService.find_conflicting_clauses`): its SQL selects
+        `a.text`/`b.text` and `a.upload_id`/`b.upload_id` without aliases, so the
+        duplicate column names collapse onto a single value in the result row —
+        `text_b` silently reads back as `text_a`, and `contract_b_id` as
+        `contract_a_id`. In production today, this method never actually compares two
+        different chunks; every "conflict" shows identical text and a single contract
+        ID on both sides.
+
+        This override explicitly aliases every column from both sides of the join
+        (`text_a`/`text_b`, `upload_a`/`upload_b`), so the two chunks being compared —
+        and the two contracts they came from — are genuinely distinct. This fix is
+        scoped to this subclass only; the parent class in
+        `app/domains/intelligence/cross_contract.py` (shared production code) is left
+        untouched, per the decision recorded in INTEGRATION.md.
         """
         sql = sa_text(
             """
-            SELECT a.chunk_id, a.clause_type, a.text, a.upload_id,
-                   b.chunk_id, b.text, b.upload_id
+            SELECT a.chunk_id AS chunk_id_a, a.clause_type AS clause_type,
+                   a.text AS text_a, a.upload_id AS upload_a,
+                   b.chunk_id AS chunk_id_b, b.text AS text_b, b.upload_id AS upload_b
             FROM chunks a
             JOIN chunks b ON a.tenant_id = b.tenant_id
                 AND a.chunk_id < b.chunk_id
@@ -110,16 +126,16 @@ class SemanticCrossContractIntelligenceService(CrossContractIntelligenceService)
         result = await self.session.execute(sql, {"tid": self.tenant_id})
         conflicts: list[ConflictingClause] = []
         for row in result.fetchall():
-            text_a = row.text or ""
-            text_b = row.text or ""  # same pre-existing aliasing issue as parent, see docstring
+            text_a = row.text_a or ""
+            text_b = row.text_b or ""
             similarity = await embedding_similarity(text_a, text_b, self.embedding_service)
             if similarity < 0.3 and len(text_a) > 50 and len(text_b) > 50:
                 conflicts.append(
                     ConflictingClause(
                         clause_type=row.clause_type,
-                        contract_a_id=str(row.upload_id),
+                        contract_a_id=str(row.upload_a),
                         contract_a_text=text_a[:200],
-                        contract_b_id=str(row.upload_id),
+                        contract_b_id=str(row.upload_b),
                         contract_b_text=text_b[:200],
                         conflict_type="inconsistent_terms",
                         severity=ConflictSeverity.HIGH,

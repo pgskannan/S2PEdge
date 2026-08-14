@@ -77,18 +77,23 @@ cross-contract signal to surface.
 - Frontend route wired. `usePortfolioIntelligence.ts` (TanStack Query hooks using the
   shared `api` client, matching `useSearch.ts`'s conventions exactly) +
   `PortfolioIntelligenceHub.tsx` + a thin route wrapper.
+- **Fixed the pre-existing `find_conflicting_clauses` aliasing bug — scoped to our
+  override only.** The original `CrossContractIntelligenceService.find_conflicting_clauses()`
+  (production code, not touched) selects both `a.text`/`b.text` and `a.upload_id`/
+  `b.upload_id` without column aliases, so the duplicate names collapse in the result
+  row: `text_b` reads back as `text_a`, and `contract_b_id` as `contract_a_id`. In
+  production today this means the method never actually compares two different chunks —
+  every "conflict" shows identical text and a single contract ID on both sides.
+  `semantic_cross_contract.py`'s override now explicitly aliases every column from both
+  sides of the join (`text_a`/`text_b`, `upload_a`/`upload_b`), so its
+  `find_conflicting_clauses()` genuinely compares two distinct chunks from two distinct
+  contracts. **Decision (2026-08-14): fix scoped to this subclass only** — the parent
+  class in `app/domains/intelligence/cross_contract.py` is shared production code and is
+  intentionally left untouched here; fixing it there is a separate call for the
+  ContractRiskEdge team, independent of the hackathon submission.
 
 ## Known gaps still open
 
-- Pre-existing bug found in `CrossContractIntelligenceService.find_conflicting_clauses()`
-  (the original, not this submission's code): the SQL selects both `a.text` and `b.text`
-  without column aliases, so `row.text` in Python can only resolve to one of them —
-  `text_a` and `text_b` end up identical. `semantic_cross_contract.py` preserves this
-  behavior deliberately (documented in its docstring) rather than silently changing the
-  parent class's semantics. This needs a real decision and fix during build week — likely
-  `SELECT a.text AS text_a, b.text AS text_b`. Worth fixing upstream in ContractRiskEdge
-  regardless of the hackathon, since it means conflicting-clause detection has never
-  actually compared two different chunks.
 - No frontend design-system parity yet — `PortfolioIntelligenceHub.tsx` is deliberately
   simpler than `SearchHub.tsx` (no framer-motion, no `WidgetManager` integration, no
   left/right panel layout). Fine for a hackathon demo; would need real design-system
