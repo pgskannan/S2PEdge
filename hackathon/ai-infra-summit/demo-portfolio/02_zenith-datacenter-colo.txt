@@ -1,0 +1,62 @@
+COLOCATION AND MANAGED INFRASTRUCTURE SERVICES AGREEMENT
+
+This Colocation and Managed Infrastructure Services Agreement ("Agreement") is entered into
+as of September 10, 2025 by and between Northwind Procurement Holdings, Inc. ("Customer")
+and Zenith Data Centers, LLC ("Provider").
+
+1. TERM
+This Agreement shall remain in effect for an initial period ending February 20, 2027, and
+shall thereafter renew automatically for consecutive one-year periods absent sixty (60)
+days' prior written notice of termination by either party.
+
+2. SERVICES
+Provider shall furnish rack space, power, cooling, and network connectivity for Customer's
+owned server hardware at Provider's Ashburn, Virginia facility, together with remote-hands
+support as described in the applicable Statement of Work.
+
+3. SERVICE AVAILABILITY COMMITMENT
+Provider guarantees a monthly service availability of 99.9% for power, cooling, and network
+connectivity, measured over each calendar month. Where Provider's measured availability
+falls below this guaranteed level in a given month, Customer shall receive a pro-rated
+service credit against the fees payable for that month, in an amount proportionate to the
+shortfall, subject to a cap of 25% of that month's charges.
+
+4. FEES AND PAYMENT
+Invoices are due within thirty (30) days of the invoice date. Amounts not paid when due
+shall bear interest at the lesser of 1.5% per month or the highest rate allowed by law.
+
+5. CONFIDENTIALITY
+Each party agrees to hold the other's proprietary and confidential information in strict
+confidence and not disclose it to third parties without prior written consent, for a period
+of five (5) years from the date of disclosure.
+
+6. INDEMNIFICATION
+Provider shall defend, indemnify, and hold Customer harmless against third-party claims
+arising out of Provider's negligence or willful misconduct in the performance of the
+Services, or Provider's breach of its data security obligations under Section 7.
+
+7. DATA SECURITY
+Provider shall maintain commercially reasonable physical, technical, and administrative
+safeguards designed to protect Customer's equipment and data from unauthorized access.
+
+8. LIMITATION OF LIABILITY
+EXCEPT FOR CLAIMS ARISING UNDER SECTION 5 OR SECTION 6, EACH PARTY'S TOTAL LIABILITY UNDER
+THIS AGREEMENT SHALL NOT EXCEED SEVEN HUNDRED FIFTY THOUSAND DOLLARS ($750,000) IN THE
+AGGREGATE. NEITHER PARTY SHALL BE LIABLE FOR LOST PROFITS OR CONSEQUENTIAL DAMAGES.
+
+9. TERMINATION
+Either party may terminate for uncured material breach following thirty (30) days' written
+notice and opportunity to cure.
+
+10. FORCE MAJEURE
+Neither party is liable for non-performance caused by events beyond its reasonable control.
+
+11. GOVERNING LAW
+This Agreement is governed by the laws of the Commonwealth of Virginia.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written
+above.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        ZENITH DATA CENTERS, LLC
+By: _________________________               By: _________________________
+Name: J. Alvarez, VP Procurement             Name: R. Chen, Director of Sales

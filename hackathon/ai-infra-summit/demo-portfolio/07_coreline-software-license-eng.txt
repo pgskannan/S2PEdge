@@ -1,0 +1,44 @@
+ENTERPRISE SOFTWARE LICENSE AGREEMENT
+
+This Enterprise Software License Agreement ("Agreement") is entered into as of April 10,
+2025, between Northwind Procurement Holdings, Inc., on behalf of its Engineering division
+("Customer"), and Coreline Software Licensing, Inc. ("Licensor").
+
+1. TERM
+This Agreement is effective for twenty-four (24) months from the Effective Date, renewing
+automatically for successive twelve (12) month terms.
+
+2. LICENSE GRANT
+Licensor grants Customer a non-exclusive, non-transferable license to use the Coreline
+Platform for internal engineering operations, subject to the user limits in the applicable
+Order Form.
+
+3. PAYMENT TERMS
+Customer shall pay invoiced license fees within thirty (30) days of receipt ("Net 30").
+
+4. CONFIDENTIALITY
+Each party shall protect the other's confidential information using reasonable care for a
+period of three (3) years following disclosure.
+
+5. INDEMNIFICATION
+Licensor shall indemnify Customer against third-party claims that the Coreline Platform, as
+provided by Licensor and used in accordance with this Agreement, infringes a valid U.S.
+patent or copyright, subject to the limitation of liability in Section 6.
+
+6. LIMITATION OF LIABILITY
+LICENSOR'S AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED THE FEES PAID BY
+CUSTOMER IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM.
+
+7. DATA SECURITY
+Licensor shall maintain industry-standard security controls for any Customer Data processed
+through the Coreline Platform.
+
+8. TERMINATION
+Either party may terminate for uncured material breach following thirty (30) days' notice.
+
+9. GOVERNING LAW
+This Agreement is governed by the laws of the State of California.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC. (ENGINEERING)     CORELINE SOFTWARE LICENSING, INC.
+By: _________________________                           By: _________________________
+Name: K. Ibrahim, Engineering Procurement Lead           Name: A. Ferraro, VP Sales

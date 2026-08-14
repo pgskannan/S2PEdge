@@ -1,0 +1,49 @@
+BENEFITS ADMINISTRATION SERVICES AGREEMENT
+
+This Benefits Administration Services Agreement is entered into as of May 1, 2025, between
+Northwind Procurement Holdings, Inc. ("Customer") and Everwell Benefits Administration,
+Inc. ("Provider").
+
+1. TERM
+This Agreement is effective for thirty-six (36) months from the Effective Date.
+
+2. SERVICES
+Provider shall administer Customer's employee health and welfare benefits plans, including
+enrollment processing, claims support coordination, and regulatory filings.
+
+3. PAYMENT TERMS
+Customer shall pay invoiced amounts within thirty (30) days of receipt.
+
+4. DATA PRIVACY AND COMPLIANCE
+Provider shall handle all protected health information and employee personal data in
+compliance with applicable privacy and data protection law, including maintaining
+appropriate administrative, physical, and technical safeguards. Provider shall promptly
+notify Customer of any suspected unauthorized access to such data.
+
+5. CONFIDENTIALITY
+Each party shall maintain the confidentiality of the other's proprietary information for a
+period of five (5) years following disclosure.
+
+6. INDEMNIFICATION
+Provider shall indemnify Customer against third-party claims, fines, or penalties arising
+from Provider's failure to comply with applicable benefits administration or data privacy
+regulations.
+
+7. LIMITATION OF LIABILITY
+PROVIDER'S AGGREGATE LIABILITY SHALL NOT EXCEED $2,000,000 IN THE AGGREGATE, EXCEPT FOR
+CLAIMS ARISING FROM PROVIDER'S BREACH OF SECTION 4, WHICH SHALL NOT BE SUBJECT TO A CAP.
+
+8. INSURANCE
+Provider shall maintain errors & omissions insurance of not less than $3,000,000 and cyber
+liability insurance of not less than $3,000,000.
+
+9. TERMINATION
+Either party may terminate for uncured material breach following forty-five (45) days'
+written notice.
+
+10. GOVERNING LAW
+This Agreement is governed by the laws of the State of Ohio.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        EVERWELL BENEFITS ADMINISTRATION, INC.
+By: _________________________               By: _________________________
+Name: T. Bergstrom, VP Human Resources       Name: C. Delacroix, VP Client Services

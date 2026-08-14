@@ -1,0 +1,47 @@
+FREIGHT AND WAREHOUSING MASTER SERVICES AGREEMENT
+
+This Freight and Warehousing Master Services Agreement is entered into as of August 1,
+2025, between Northwind Procurement Holdings, Inc. ("Customer") and Atlas Freight &
+Warehousing, Inc. ("Provider").
+
+1. TERM
+This Agreement is effective for thirty-six (36) months from the Effective Date, expiring
+July 31, 2028.
+
+2. SERVICES
+Provider shall furnish freight brokerage, cross-docking, and long-term storage services
+across Provider's network of regional facilities.
+
+3. SERVICE LEVELS
+Provider shall achieve on-time pickup and delivery performance of 97% measured quarterly.
+
+4. PAYMENT TERMS
+Customer shall pay invoiced amounts within thirty (30) days of receipt.
+
+5. INSURANCE
+Provider shall maintain motor truck cargo insurance of not less than $1,000,000 per
+occurrence and warehouse legal liability coverage of not less than $1,500,000.
+
+6. INDEMNIFICATION
+Provider shall indemnify Customer against claims for loss or damage to goods while in
+Provider's care, custody, or control, except where caused by Customer's own negligence or
+improper packaging.
+
+7. LIMITATION OF LIABILITY
+PROVIDER'S LIABILITY FOR CARGO LOSS OR DAMAGE IS LIMITED TO $50 PER HUNDREDWEIGHT OR THE
+DECLARED VALUE OF THE SHIPMENT, WHICHEVER IS LESS, CONSISTENT WITH INDUSTRY-STANDARD CARGO
+LIABILITY TERMS.
+
+8. FORCE MAJEURE
+Neither party is liable for delays due to weather, port congestion, labor disruptions, or
+other causes beyond its reasonable control.
+
+9. TERMINATION
+Either party may terminate for uncured material breach following thirty (30) days' notice.
+
+10. GOVERNING LAW
+This Agreement is governed by the laws of the State of Georgia.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        ATLAS FREIGHT & WAREHOUSING, INC.
+By: _________________________               By: _________________________
+Name: J. Alvarez, VP Procurement             Name: H. Okonkwo, VP Business Development

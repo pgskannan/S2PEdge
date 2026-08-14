@@ -1,0 +1,45 @@
+DATA ANALYTICS SERVICES MASTER AGREEMENT
+
+This Data Analytics Services Master Agreement ("Agreement") is made as of December 1, 2025
+between Northwind Procurement Holdings, Inc. ("Customer") and Vantage Analytics Group, Inc.
+("Provider").
+
+1. TERM
+The initial term of this Agreement runs through February 28, 2027, renewing automatically
+for successive one-year terms absent ninety (90) days' prior written notice by either party.
+
+2. SERVICES
+Provider shall deliver data pipeline engineering, predictive modeling, and dashboarding
+services as described in Statements of Work executed hereunder.
+
+3. PAYMENT TERMS
+Customer shall remit payment within forty-five (45) days of invoice receipt ("Net 45").
+
+4. CONFIDENTIALITY
+The parties shall maintain the confidentiality of proprietary information disclosed under
+this Agreement for a period of four (4) years following termination or expiration.
+
+5. INTELLECTUAL PROPERTY
+All pre-existing intellectual property remains the property of the disclosing party.
+Deliverables specifically created for Customer under a Statement of Work shall be deemed
+"work made for hire" and owned exclusively by Customer upon full payment.
+
+6. INDEMNIFICATION
+Provider shall indemnify Customer against third-party claims of intellectual property
+infringement arising from Provider's Deliverables, excluding claims arising from Customer's
+modifications or combination with non-Provider materials.
+
+7. LIMITATION OF LIABILITY
+NEITHER PARTY'S LIABILITY SHALL EXCEED THE FEES PAID BY CUSTOMER IN THE TWELVE (12) MONTHS
+PRECEDING THE CLAIM. NEITHER PARTY IS LIABLE FOR INDIRECT OR CONSEQUENTIAL DAMAGES.
+
+8. TERMINATION
+Either party may terminate upon thirty (30) days' written notice for uncured material
+breach.
+
+9. GOVERNING LAW
+This Agreement is governed by the laws of the State of New York.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        VANTAGE ANALYTICS GROUP, INC.
+By: _________________________               By: _________________________
+Name: J. Alvarez, VP Procurement             Name: S. Patel, Chief Revenue Officer

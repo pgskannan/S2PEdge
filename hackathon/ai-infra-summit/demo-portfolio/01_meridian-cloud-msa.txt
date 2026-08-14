@@ -1,0 +1,72 @@
+MASTER CLOUD SERVICES AGREEMENT
+
+This Master Cloud Services Agreement ("Agreement") is entered into as of November 1, 2025
+("Effective Date") by and between Northwind Procurement Holdings, Inc. ("Customer") and
+Meridian Cloud Systems, Inc. ("Provider").
+
+1. RECITALS
+Provider operates a multi-region cloud infrastructure platform. Customer wishes to procure
+compute, storage, and managed database services from Provider for use across Customer's
+production and staging environments.
+
+2. TERM
+This Agreement commences on the Effective Date and continues for an initial term of fifteen
+(15) months, expiring February 15, 2027 ("Initial Term"), and shall automatically renew for
+successive twelve (12) month terms unless either party provides written notice of
+non-renewal at least sixty (60) days prior to the end of the then-current term.
+
+3. SCOPE OF SERVICES
+Provider shall furnish compute instances, block storage, and managed PostgreSQL database
+services as further described in Order Forms executed under this Agreement.
+
+4. SERVICE LEVEL AGREEMENT
+Provider shall maintain 99.9% monthly uptime for all Cloud Services, measured on a calendar
+month basis across all regions in which Customer's workloads are deployed. In the event
+Provider fails to meet this uptime commitment in any calendar month, Customer shall be
+entitled to service credits calculated as 5% of that month's fees for each full percentage
+point of shortfall below 99.9%, up to a maximum credit of 30% of monthly fees.
+
+5. PAYMENT TERMS
+Customer shall pay all undisputed invoices within thirty (30) days of receipt ("Net 30").
+Late payments shall accrue interest at 1.5% per month or the maximum rate permitted by law.
+
+6. CONFIDENTIALITY
+Each party shall protect the other's Confidential Information using at least the same
+degree of care it uses for its own confidential information, and in no event less than
+reasonable care, for a period of five (5) years following disclosure.
+
+7. INDEMNIFICATION
+Provider shall indemnify, defend, and hold harmless Customer from third-party claims arising
+from Provider's gross negligence, willful misconduct, or breach of Section 8 (Data Privacy).
+
+8. DATA PRIVACY
+Provider shall process Customer Data solely to provide the Services and in accordance with
+applicable data protection law, and shall implement industry-standard technical and
+organizational security measures.
+
+9. LIMITATION OF LIABILITY
+EXCEPT FOR BREACHES OF SECTION 6 (CONFIDENTIALITY) OR SECTION 7 (INDEMNIFICATION), NEITHER
+PARTY'S AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL EXCEED FIVE HUNDRED THOUSAND DOLLARS
+($500,000). NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES.
+
+10. TERMINATION
+Either party may terminate this Agreement for material breach not cured within thirty (30)
+days of written notice. Customer may terminate for convenience upon ninety (90) days' notice.
+
+11. FORCE MAJEURE
+Neither party shall be liable for delay or failure to perform due to causes beyond its
+reasonable control, including natural disasters, labor disputes, or governmental action.
+
+12. GOVERNING LAW
+This Agreement shall be governed by the laws of the State of Delaware, without regard to
+its conflict of laws principles.
+
+13. NOTICES
+All notices shall be in writing and delivered to the addresses set forth in the applicable
+Order Form.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        MERIDIAN CLOUD SYSTEMS, INC.
+By: _________________________               By: _________________________
+Name: J. Alvarez, VP Procurement             Name: T. Okafor, VP Sales

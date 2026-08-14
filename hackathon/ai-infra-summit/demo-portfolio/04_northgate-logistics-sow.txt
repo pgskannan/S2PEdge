@@ -1,0 +1,48 @@
+LOGISTICS AND FULFILLMENT STATEMENT OF WORK
+
+This Statement of Work ("SOW") is entered into as of January 15, 2026, pursuant to the
+Master Services Agreement between Northwind Procurement Holdings, Inc. ("Customer") and
+Northgate Logistics Partners, LLC ("Provider").
+
+1. TERM
+This SOW is effective through March 5, 2027, and shall renew concurrently with any renewal
+of the underlying Master Services Agreement.
+
+2. SERVICES
+Provider shall furnish warehousing, pick-and-pack, and last-mile delivery services for
+Customer's regional distribution centers as further detailed in Exhibit A.
+
+3. SERVICE LEVELS
+Provider shall achieve an on-time delivery rate of 98% measured monthly, with a service
+credit of 2% of monthly fees for each percentage point below target, capped at 20%.
+
+4. PAYMENT TERMS
+Invoices are payable within thirty (30) days of receipt.
+
+5. INSURANCE
+Provider shall maintain commercial general liability insurance of not less than
+$2,000,000 per occurrence and warehouse legal liability coverage of not less than
+$1,000,000, naming Customer as an additional insured.
+
+6. INDEMNIFICATION
+Provider shall indemnify Customer against claims arising from loss or damage to Customer's
+goods while in Provider's custody, except to the extent caused by Customer's own negligence.
+
+7. LIMITATION OF LIABILITY
+PROVIDER'S LIABILITY FOR LOSS OR DAMAGE TO GOODS IS LIMITED TO THE DECLARED VALUE OF THE
+AFFECTED SHIPMENT, OR $100,000 PER OCCURRENCE, WHICHEVER IS LESS.
+
+8. FORCE MAJEURE
+Neither party is responsible for delays caused by events beyond its reasonable control,
+including port closures, weather events, or carrier disruptions.
+
+9. TERMINATION
+Either party may terminate this SOW for uncured material breach following thirty (30) days'
+written notice, or for convenience upon ninety (90) days' notice.
+
+10. GOVERNING LAW
+This SOW is governed by the laws of the State of Illinois.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        NORTHGATE LOGISTICS PARTNERS, LLC
+By: _________________________               By: _________________________
+Name: J. Alvarez, VP Procurement             Name: M. Devereux, VP Operations

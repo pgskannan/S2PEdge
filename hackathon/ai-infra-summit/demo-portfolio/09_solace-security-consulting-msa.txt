@@ -1,0 +1,45 @@
+CYBERSECURITY CONSULTING SERVICES AGREEMENT
+
+This Cybersecurity Consulting Services Agreement is entered into as of October 1, 2025,
+between Northwind Procurement Holdings, Inc. ("Customer") and Solace Security Consulting,
+LLC ("Provider").
+
+1. TERM
+This Agreement is effective for thirty-six (36) months from the Effective Date, expiring
+September 30, 2028, absent earlier termination.
+
+2. SERVICES
+Provider shall perform periodic penetration testing, security architecture review, and
+incident response retainer services as detailed in Statements of Work.
+
+3. PAYMENT TERMS
+Customer shall pay invoiced amounts within thirty (30) days of receipt.
+
+4. CONFIDENTIALITY AND DATA PRIVACY
+Provider shall treat all findings, vulnerabilities, and Customer system information as
+strictly confidential, and shall not disclose such information to any third party without
+Customer's prior written consent. Provider shall comply with applicable data protection
+law in handling any Customer Data encountered during testing.
+
+5. INDEMNIFICATION
+Provider shall indemnify Customer against third-party claims arising from Provider's
+negligent performance of testing activities, including any unintended disruption to
+Customer systems caused by Provider's testing methodology.
+
+6. LIMITATION OF LIABILITY
+PROVIDER'S AGGREGATE LIABILITY SHALL NOT EXCEED THE GREATER OF $1,000,000 OR THE FEES PAID
+IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM.
+
+7. INSURANCE
+Provider shall maintain cyber liability insurance of not less than $3,000,000 per
+occurrence and technology errors & omissions insurance of not less than $2,000,000.
+
+8. TERMINATION
+Either party may terminate for uncured material breach following thirty (30) days' notice.
+
+9. GOVERNING LAW
+This Agreement is governed by the laws of the State of Massachusetts.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        SOLACE SECURITY CONSULTING, LLC
+By: _________________________               By: _________________________
+Name: J. Alvarez, VP Procurement             Name: N. Osei, Managing Partner

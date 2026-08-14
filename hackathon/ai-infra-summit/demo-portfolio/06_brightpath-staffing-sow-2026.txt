@@ -1,0 +1,46 @@
+AMENDED AND RESTATED STAFFING STATEMENT OF WORK
+
+This Amended and Restated Statement of Work ("SOW") is entered into as of February 1, 2026,
+by and between Northwind Procurement Holdings, Inc. ("Customer") and BrightPath Staffing
+Solutions, Inc. ("Provider"), amending and expanding the parties' staffing arrangement to
+cover Customer's newly formed Data Platform division.
+
+1. TERM
+This SOW is effective for eighteen (18) months from the Effective Date.
+
+2. SERVICES
+Provider shall supply senior contract engineers, data scientists, and program managers to
+Customer's Data Platform division on a dedicated-team basis.
+
+3. PAYMENT TERMS
+Customer shall pay invoiced amounts within thirty (30) days of receipt.
+
+4. INDEMNIFICATION
+Provider shall indemnify, defend, and hold harmless Customer from any and all third-party
+claims, losses, and damages arising out of or related to the acts or omissions of
+Provider's personnel, including claims arising from ordinary negligence, in the performance
+of services under this SOW.
+
+5. LIMITATION OF LIABILITY
+PROVIDER'S AGGREGATE LIABILITY UNDER THIS SOW SHALL NOT EXCEED ONE MILLION DOLLARS
+($1,000,000) IN ANY TWELVE (12) MONTH PERIOD, REFLECTING THE INCREASED SCOPE AND
+CRITICALITY OF PERSONNEL SUPPLIED UNDER THIS SOW.
+
+6. INSURANCE
+Provider shall maintain commercial general liability insurance of not less than $5,000,000
+per occurrence and professional liability (errors & omissions) coverage of not less than
+$2,000,000, in light of the expanded scope of services.
+
+7. CONFIDENTIALITY
+Both parties shall keep confidential all non-public information of the other party
+disclosed in connection with this SOW for five (5) years following disclosure.
+
+8. TERMINATION
+Either party may terminate for uncured material breach following fifteen (15) days' notice.
+
+9. GOVERNING LAW
+This SOW is governed by the laws of the State of Texas.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC.        BRIGHTPATH STAFFING SOLUTIONS, INC.
+By: _________________________               By: _________________________
+Name: D. Whitfield, Director of Procurement  Name: L. Marsh, Regional VP

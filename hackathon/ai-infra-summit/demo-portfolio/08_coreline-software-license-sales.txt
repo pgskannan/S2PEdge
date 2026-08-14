@@ -1,0 +1,46 @@
+ENTERPRISE SOFTWARE LICENSE AGREEMENT — SALES DIVISION ADDENDUM
+
+This Enterprise Software License Agreement ("Agreement") is entered into as of October 22,
+2025, between Northwind Procurement Holdings, Inc., on behalf of its Sales division
+("Customer"), and Coreline Software Licensing, Inc. ("Licensor"), independently negotiated
+from any prior agreement between the parties.
+
+1. TERM
+This Agreement is effective for twelve (12) months from the Effective Date, renewing
+automatically for successive twelve (12) month terms.
+
+2. LICENSE GRANT
+Licensor grants Customer a non-exclusive, non-transferable license to use the Coreline
+Platform CRM module for internal sales operations.
+
+3. PAYMENT TERMS
+Customer shall pay invoiced license fees within sixty (60) days of receipt ("Net 60").
+
+4. CONFIDENTIALITY
+Each party shall protect the other's confidential information using reasonable care for a
+period of three (3) years following disclosure.
+
+5. INDEMNIFICATION
+Licensor shall indemnify, defend, and hold harmless Customer from any and all losses,
+damages, and liabilities arising from any unauthorized access to or disclosure of Customer
+Data processed through the Coreline Platform, without limitation as to amount, in addition
+to the standard intellectual property infringement indemnity.
+
+6. LIMITATION OF LIABILITY
+EXCEPT FOR LICENSOR'S DATA BREACH INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, WHICH SHALL
+NOT BE SUBJECT TO ANY LIABILITY CAP, LICENSOR'S AGGREGATE LIABILITY SHALL NOT EXCEED THE
+FEES PAID BY CUSTOMER IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM.
+
+7. DATA SECURITY
+Licensor shall maintain industry-standard security controls, including encryption at rest
+and in transit, for any Customer Data processed through the Coreline Platform CRM module.
+
+8. TERMINATION
+Either party may terminate for uncured material breach following thirty (30) days' notice.
+
+9. GOVERNING LAW
+This Agreement is governed by the laws of the State of California.
+
+NORTHWIND PROCUREMENT HOLDINGS, INC. (SALES)            CORELINE SOFTWARE LICENSING, INC.
+By: _________________________                           By: _________________________
+Name: R. Falcone, Sales Operations Director              Name: A. Ferraro, VP Sales
